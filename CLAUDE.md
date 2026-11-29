@@ -1249,6 +1249,37 @@ by the same change. Swept a full year: all twelve of the season break-days
 and all twelve of the microcosm's carry their creature, and no ordinary day
 changed.
 
+#### The heart of the ninety-one is the Ramchal's, not Yehoshua's
+
+Gevurah's ⓘ said, in both depths, that the heart of the fixed stretch — day
+46, 26 Iyar, the turn from ratzo to shov — was **Yehoshua's yahrtzeit**. It is
+not. **26 Iyar is the Ramchal's.** Yehoshua bin Nun's is **26 Nissan**, which
+is day sixteen of the same stretch: inside it, but not on one of its joints.
+
+**The file already held the right date.** The Likutei Moharan entry for Torah
+217 reads *"for the 26th of Nissan — Yahrzeit of Yehoshua Bin Nun, 11th day of
+the Omer (Netzach shebeGevurah)"*. So `index.html` carried the correct date and
+the wrong one together, in two different cycles, for as long as the ⓘ has
+existed. **Nothing could catch it**: `check.mjs` compares the cards against the
+calendars and the calendars against each other, and nothing compares a date
+named in prose against a date named in a lesson summary.
+
+**A claim leaned on the error and went with it.** The advanced depth said
+*"Yehoshua holds two of the cores: this heart, and the close of Chesed's
+seventy-two on 3 Tammuz."* With the heart gone that is one core, not two. The
+sentence now keeps what is true — 3 Tammuz is his, the day the sun was held at
+Giv'on — states 26 Nissan outright, and records that this was written as 26
+Iyar here for a long time, so the error cannot quietly return.
+
+The correction reads better than the error did. **The Ramchal's Mesilat
+Yesharim is built on R. Pinchas ben Yair's ten rungs**, and the app already
+carries him on Malchut's Thursday as Rashbi's heir through that same R.
+Pinchas. The man whose book is the ladder now stands at the turn of the climb.
+
+Two blog drafts in the scratchpad had already repeated the error, which is the
+usual shape: a wrong fact in the app becomes a wrong fact in everything written
+off it.
+
 ### Netzach was the only face with no Hebrew, and now has it
 
 Measured rather than assumed: over 60 consecutive days, **Netzach carried no
