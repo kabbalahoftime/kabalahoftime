@@ -25855,7 +25855,7 @@ content: ''; float: right; width: 30px; height: 1em;
       // Each Hebrew word goes inside its own <bdi>: after a Latin label and
       // an opening bracket it is no longer a run of its own, and must be
       // told which way it reads.
-      : `Name <strong>${ayinBetInfo.nameNum}</strong> ` +
+      : `<div>Name <strong>${ayinBetInfo.nameNum}</strong> ` +
         // THE MEDITATION READS THIS SPAN. The day's Name used to be the only
         // bold non-number on the card, so _strongFace found it by accident;
         // once every line bolded a number and the Name moved into brackets,
@@ -25867,19 +25867,25 @@ content: ''; float: right; width: 30px; height: 1em;
         `Cycle <strong>${ayinBetInfo.cycle}</strong>` +
         (_lobe
           ? ` (<bdi lang="he" style="font-size:1.1em;color:var(--ink)">${_lobe.he}</bdi>)`
-          : '') + `<br>` +
+          : '') + `</div>` +
+        // THE SECOND PAIR STANDS APART, because it is a second reckoning and
+        // not two more levels of the first: 5 x 72 and 15 x 24 are two
+        // factorings of the same 360 days. Four lines in one uniform read as
+        // four levels of one count, which is what the author called
+        // confusing. 6px of air says they are two pairs without spending a
+        // line on a heading.
+        `<div style="margin-top:6px;">` +
         `Mishmar <strong>${bkMishmarNum}</strong>` +
         (bkMishmar
           ? ` (<bdi lang="he" style="font-size:1.1em;color:var(--ink)">${bkMishmar.he}</bdi>)`
           : '') + `<br>` +
-        `Blessing Word <strong>${bkIdx + 1}</strong>` +
+        // BIRKAT KOHANIM IS NAMED HERE, not only in the detail. "Blessing
+        // Word 1" says neither which blessing nor whose, and the detail that
+        // did say it is filed into a pane by _paneTakeFace, so most readers
+        // never reach it.
+        `Birkat Kohanim \u00b7 Word <strong>${bkIdx + 1}</strong>` +
         ` (<bdi lang="he" style="font-size:1.1em;color:var(--ink)">${bkWords[bkIdx]}</bdi>)` +
-        (_cycleSoul
-          ? `<br><strong>${_cycleSoulDay}</strong> Av` +
-            ` (<bdi lang="he" style="font-size:1.1em;color:var(--ink)">` +
-            _cycleSoul.he +
-            `</bdi>)`
-          : '');
+        `</div>`;
     document.getElementById('chesed-sub').innerHTML = '';
     document.getElementById('chesed-text-label').innerHTML =
       `✦ ${mishnaInfo.type === 'mishna' ? 'Mishna' : 'Tosefta'} <span class="maalah">מעלה י׳</span>`;
@@ -25906,7 +25912,20 @@ content: ''; float: right; width: 30px; height: 1em;
       ? `<span class="tag highlight">Microcosm · Day ${chesedMic.day} of 28</span>`
       : ayinBetInfo.isBreak
         ? `<span class="tag highlight">A silent day</span>`
-        : `<span class="tag highlight">Cycle ${ayinBetInfo.cycle} · Name ${ayinBetInfo.nameNum} of 72</span>`;
+        // TWO TAGS, as Hod carries two. The soul of the cycle was the fifth
+        // line of the face and is gone from it: it is derived from the cycle
+        // number and holds for all seventy-two days, so it could never say
+        // anything the Cycle line had not said already, and a date in Av
+        // standing bare among four counts of today read as today's date.
+        // Named here rather than left as a bare date, and the Hebrew carries
+        // letter-spacing:normal because `.tag` is tracked and the tracking
+        // check forbids tracked Hebrew.
+        : `<span class="tag highlight">Cycle ${ayinBetInfo.cycle} · Name ${ayinBetInfo.nameNum} of 72</span>` +
+          (_cycleSoul
+            ? `<span class="tag highlight">Soul of Cycle ${ayinBetInfo.cycle} · ` +
+              `${_cycleSoulDay} Av (<bdi lang="he" style="letter-spacing:normal">` +
+              `${_cycleSoul.he}</bdi>)</span>`
+            : '');
     // Buxbaum 364-day cycles
     const bshtDay = ((dEff - d_year1) % 364 + 364) % 364 + 1;
     const bshtReading = bshtDay === 1 ? 'Introduction' : `Page ${bshtDay - 1}`;

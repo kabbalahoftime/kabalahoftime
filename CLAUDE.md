@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v403**; the next is v404.
+nobody. Currently **v404**; the next is v405.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -868,23 +868,43 @@ made the line hard. The face is **five lines, each a number and its own
 name**:
 
 ```
-Name 70 (יבמ)
-Cycle 1 (בְּרֵאשִׁית)
-Mishmar 22 (גָּמוּל)
-Blessing Word 3 (וְיִשְׁמְרֶךָ)
-1 Av (משה רבינו)
+Name 70 (יבמ)          ┐ the Name through the five cycles
+Cycle 1 (בְּרֵאשִׁית)      ┘ 5 × 72 = 360
+
+Mishmar 22 (גָּמוּל)      ┐ the mishmarot under the blessing’s words
+Birkat Kohanim · Word 3 ┘ 15 × 24 = 360
+  (וְיִשְׁמְרֶךָ)
 ```
 
-**Every line is built the same way** — a number, then in parentheses the
-Hebrew thing that number points at. The parenthesis is the same gesture five
-times, which is what makes the block read as one list rather than five facts.
+**Four lines in two pairs, with 6px between them.** It was five lines in one
+uniform, and the author called it *"all pretty confusing."* The sameness had
+been the point — this note used to say the repeated parenthesis made the block
+"read as one list rather than five facts" — but one list is exactly wrong.
+**These are two separate reckonings of the same 360 days**, and four identical
+lines read as four levels of one count. The air says they are two pairs
+without spending a line on a heading.
+
+**Birkat Kohanim is named on the face**, not only in the detail. *"Blessing
+Word 1"* says neither which blessing nor whose, and the detail that did say it
+is filed into a pane by `_paneTakeFace`, so most readers never reach it.
 
 **The Cycle's name is its lobe.** `_lobe` is `CHESED_LOBES[cycle - 1]`, the
 app's own mapping, already drawn in the detail's *Lobe of the Lung* row. The
 Cycle was the one count on this face with a number and no name.
 
-**The fifth line is the soul of the cycle**, and it carries a number of its
-own — the day of Av — rather than repeating the cycle's. `NINE_DAYS_SOULS`
+**The soul of the cycle is a TAG, not a line of the face**, and that is the
+other half of the untangling. It is derived from the cycle number and holds
+for all seventy-two days, so it could never say anything the Cycle line had
+not said already — two of the five lines were one fact. Worse, a bare date in
+Av standing among four counts of today read as *today's* date. It is now a
+second gold tag beside the first, as Hod carries two, and it names whose it
+is: `Soul of Cycle 2 · 3 Av (רשב״י)`. **Its Hebrew needs
+`letter-spacing:normal`**, because `.tag` is tracked and the `tracking` check
+forbids tracked Hebrew.
+
+The derivation below is unchanged; only where it is drawn has moved. It
+carries a number of its own — the day of Av — rather than repeating the
+cycle's. `NINE_DAYS_SOULS`
 was already in `index.html` with the whole idea in its comment: the Nine Days
 are the year's **5-cycle/4-gap shape in miniature**, five odd days marked and
 four even days between them, carrying Rebbe Nachman's five holy souls. Read
@@ -1062,6 +1082,7 @@ bottom of Gevurah."*
 ```
 Binah     Cycle 2  · Day 13 of 49
 Chesed    Cycle 1  · Name 70 of 72     A silent day   /  Microcosm · Day N of 28
+       +  Soul of Cycle 1 · 1 Av (...)   — a second tag, ordinary days only
 Gevurah   Season 1 · Day 70 of 91                        Microcosm · Day N of 28
 Netzach   Cycle 2  · Day 27 of 41      (inside *-main)
 ```
