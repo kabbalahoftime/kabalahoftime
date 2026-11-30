@@ -1193,18 +1193,26 @@ async function checkInBrowser(chromium) {
       // main() still reaches it. Chesed went the other way: it holds two
       // reckonings rather than one nest, so it is two lines and no tag.
       { lens: 3, name: 'Chesed',
-        // "Name 62 (<name>) / Cycle 1 (<he>) / Mishmar 14 (<he>) / Blessing
-        // Word 3 (<he>)" — four lines, each a number and the Hebrew thing it
-        // points at. flat() turns the <br>s into single spaces, so the Name
-        // and the Cycle read as one run here.
+        // "Name 49 (<name>) / Mishmar 1 (<he>) / Birkat Kohanim · Word 3
+        // (<he>) / Cycle 1 (<he> · <soul>)" — four lines, each a number and
+        // the Hebrew thing it points at, rising from the inside out. flat()
+        // turns the <br>s into single spaces, so all four read as one run.
         // The tag this used to read is gone: it repeated both of that line's
         // numbers. So the number comes from the line and the name from the
         // parentheses, and the pair is assembled name-first to match the cell.
         //
+        // THE NAME AND THE CYCLE ARE NO LONGER ADJACENT. They were, and this
+        // pattern required it — then the face was regrouped into one nest and
+        // the Mishmar and the Word moved between them, so it stopped matching
+        // and failed the suite, which is the behaviour it was built for. The
+        // bridge is non-greedy, the shape Hod's own probe already uses, so a
+        // line inserted between the two cannot unmatch both; the Cycle is
+        // still required, so a face that loses it still fails.
+        //
         // Matched to the current wording rather than widened to accept the
         // old. This probe is what caught the Day→Name rename, and a probe
         // that accepts every past spelling catches no future one.
-        card: () => pair(m(main(2), /Name (\d+) \((\S+)\) Cycle \d+/), 2, 1),
+        card: () => pair(m(main(2), /Name (\d+) \((\S+)\)[\s\S]*?Cycle \d+/), 2, 1),
         cell: s => pair(m(s.cell, /^(\S+) · (\d+) of 72$/), 1, 2) },
       { lens: 4, name: 'Gevurah',
         // The face no longer prints the season's name at all — it is in the

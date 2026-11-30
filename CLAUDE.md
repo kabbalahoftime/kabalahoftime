@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v405**; the next is v406.
+nobody. Currently **v406**; the next is v407.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -850,65 +850,113 @@ Checked across 44 consecutive days and a cycle roll: the level agrees with
 the Level/World row on every one, the tag counts to 41, the foot row stays
 empty, and the forty-first prints no level.
 
-#### Chesed holds two meditations, not one nest
+#### Chesed is one nest, and the face shows it
 
-The numbers do divide evenly — the mishmarot wrap at 24, each word of Birkat
-Kohanim holds exactly those 24 days, and `BIRKAT_KOHANIM_CYCLES` gives three
-words to a cycle, so 24 × 3 = 72 exactly. `bkIdx` is the word in the cycle
-(0–2) and `bkMishmarNum` the mishmar in the word (1–24). But dividing evenly
-is not the same as nesting, and the author named it before I saw it:
+This section said the opposite for a while — that 5 × 72 and 15 × 24 were
+**two factorings of the same 360 days**, and that the four lines were two
+separate reckonings standing apart with 6px between them. That is true of the
+year and **false inside a cycle**, which is where a reader stands.
 
-> It feels like two separate meditations. Each of the 72 names within one of
-> the 5 books. And each of 24 Watches within each of the 15 words of Birkat
-> Kohanim.
-
-5 × 72 and 15 × 24 are **two factorings of the same 360 days**, not one count
-with four levels. Four numbers on one line read as the latter, which is what
-made the line hard. The face is **five lines, each a number and its own
-name**:
+The author put it back on the table himself: *"I feel like the Mishmar still
+fits nicely into 72."* It does, exactly:
 
 ```
-Name 70 (יבמ)          ┐ the Name through the five cycles
-Cycle 1 (בְּרֵאשִׁית)      ┘ 5 × 72 = 360
-
-Mishmar 22 (גָּמוּל)      ┐ the mishmarot under the blessing’s words
-Birkat Kohanim · Word 3 ┘ 15 × 24 = 360
-  (וְיִשְׁמְרֶךָ)
+Name = (Word − 1) × 24 + Mishmar
 ```
 
-**Four lines in two pairs, with 6px between them.** It was five lines in one
-uniform, and the author called it *"all pretty confusing."* The sameness had
-been the point — this note used to say the repeated parenthesis made the block
-"read as one list rather than five facts" — but one list is exactly wrong.
-**These are two separate reckonings of the same 360 days**, and four identical
-lines read as four levels of one count. The air says they are two pairs
-without spending a line on a heading.
+held on **348 of 348 ordinary days**, with no exception. 72 = 3 × 24, so the
+three words of a cycle **are** its thirds and the mishmar is the day inside
+one of them. Fifteen words looks like a second grid, but fifteen is five
+threes: three to each cycle. One nest, three levels, and the Name is not a
+fourth — it is the same position written as one number instead of two, the
+way `day 70 of the year` and `11 March` are one day.
+
+```
+Cycle     72 days     five of them
+  Word    24 days     three to a cycle
+    Mishmar  1 day    twenty-four to a word
+```
+
+**The boundaries are the proof, not the arithmetic**, because a second
+reckoning would cut across. Read off the live card:
+
+```
+day  16   Cycle 2 · Word 1 · Mishmar 24 · Name 24
+day  17   Cycle 2 · Word 2 · Mishmar  1 · Name 25     ← the word steps,
+                                                        the Name runs on
+day  64   Cycle 2 · Word 3 · Mishmar 24 · Name 72
+day  65   a silent day
+day  66   Cycle 3 · Word 1 · Mishmar  1 · Name  1     ← all three reset
+```
+
+No word ever begins in the middle of a cycle, on any of the 360 days. So the
+face is **four lines in one group**, rising from the inside out as Binah's
+and Netzach's do, with the Name at the head because the Name is what the
+day's meditation is — the author's choice from three orders:
+
+```
+Name 49 (והו)
+Mishmar 1 (יְהוֹיָרִיב)
+Birkat Kohanim · Word 3 (וְיִשְׁמְרֶךָ)
+Cycle 1 (בְּרֵאשִׁית · משה ואהרון)
+```
 
 **Birkat Kohanim is named on the face**, not only in the detail. *"Blessing
 Word 1"* says neither which blessing nor whose, and the detail that did say it
 is filed into a pane by `_paneTakeFace`, so most readers never reach it.
 
 **The Cycle's name is its lobe.** `_lobe` is `CHESED_LOBES[cycle - 1]`, the
-app's own mapping, already drawn in the detail's *Lobe of the Lung* row. The
-Cycle was the one count on this face with a number and no name.
+app's own mapping, already drawn in the detail's *Lobe of the Lung* row.
 
-**The soul of the cycle is a TAG, not a line of the face**, and that is the
-other half of the untangling. It is derived from the cycle number and holds
-for all seventy-two days, so it could never say anything the Cycle line had
-not said already — two of the five lines were one fact. Worse, a bare date in
-Av standing among four counts of today read as *today's* date. It is now a
-second gold tag beside the first, as Hod carries two, and it names whose it
-is: `Soul of Cycle 2 · 3 Av (רשב״י)`. **Its Hebrew needs
-`letter-spacing:normal`**, because `.tag` is tracked and the `tracking` check
-forbids tracked Hebrew.
+**The soul of the cycle stands in the Cycle's own parenthesis**, beside the
+name of the book — the author's ask. It was a second gold tag at the foot
+before that, and a bare line of the face before that again.
 
-The derivation below is unchanged; only where it is drawn has moved. It
-carries a number of its own — the day of Av — rather than repeating the
-cycle's. `NINE_DAYS_SOULS`
-was already in `index.html` with the whole idea in its comment: the Nine Days
-are the year's **5-cycle/4-gap shape in miniature**, five odd days marked and
-four even days between them, carrying Rebbe Nachman's five holy souls. Read
-the other way round, **cycle N answers to the (2N-1)th of Av**:
+This note used to say the parenthesis **had been measured and had lost**:
+*"`Cycle 4 (בְּמִדְבַּר · הבעל שם טוב)` wraps at 390px, so four cycles drew at
+108px and the fourth at 136 — one ragged card in five."* That measurement was
+of a different face, and it was reporting a wrap as though a wrap were the
+fault. **It is not. An orphan is**, and the fix is non-breaking spaces, not a
+shorter line. Measured again, at 390px against the 208px column:
+
+| | normal | large | larger |
+| --- | --- | --- | --- |
+| `Cycle N (lobe · soul)` whole | 148–219 | 170–252 | 192–285 |
+| the head, `Cycle N (lobe ·` | ≤118 | ≤136 | **≤154** |
+| the tail, `soul)` | ≤113 | ≤130 | **≤147** |
+
+Both halves fit the column at every size, so the line can always break into
+two and **can never overflow**. Cycles 2 and 3 never wrap at all; 1, 4 and 5
+wrap at the two larger sizes.
+
+**Three lines carry ` ` so they break only where they should**, which is
+the trick `_wingLine` on Gevurah already uses:
+
+- `Cycle N (…)` — the only break left is the middot inside the
+  bracket, so the soul keeps its own closing bracket.
+- **the soul's `<bdi>` is also `white-space:nowrap`**, and the nbsp is not
+  enough without it. Two of the five souls are two words — משה ואהרון and
+  רבי נחמן והחוזה — so the browser took the last break that fitted, which at
+  `larger` was *inside the soul*, leaving `ואהרון)` alone on a row.
+- `Birkat Kohanim · Word N (…)` — **this one was a live fault,
+  not something the change introduced.** It is the longest line on the card,
+  230px against 208 on 156 days of 400 at the DEFAULT size, and it was putting
+  `(וְיִשְׁמְרֶךָ)` alone on a row — the exact orphan this file already records
+  as having killed an earlier shape of this face. It had come back and was
+  shipping. Broken at the middot, the number keeps its word:
+  `Birkat Kohanim ·` / `Word 3 (וְיִשְׁמְרֶךָ)`.
+
+**The day of Av is not on the face.** A bare date standing among four counts
+of today read as *today's* date, which is what took the soul off the face the
+first time, and it is still true. It is a sub-line of the detail now, under
+the Lobe of the Lung row: *Soul of the cycle: משה ואהרון — Moshe Rabbeinu and
+Aharon HaKohen · 1 Av, the Nine Days read the other way round.*
+
+`NINE_DAYS_SOULS` was already in `index.html` with the whole idea in its
+comment: the Nine Days are the year's **5-cycle/4-gap shape in miniature**,
+five odd days marked and four even days between them, carrying Rebbe Nachman's
+five holy souls. Read the other way round, **cycle N answers to the (2N-1)th
+of Av**:
 
 ```
 Cycle 1   1 Av   משה רבינו        Cycle 4   7 Av   הבעל שם טוב
@@ -924,12 +972,6 @@ else. Note `_cycleSoul` must be declared **with `ayinBetInfo`**, not beside
 the table — the table is three hundred lines above the `const` that holds the
 cycle number, and reading it there is a temporal-dead-zone throw.
 
-**Putting the soul in the Cycle's own parenthesis was built and measured
-instead, and lost on the measurement.** `Cycle 4 (בְּמִדְבַּר · הבעל שם טוב)`
-wraps at 390px, so four cycles drew at 108px and the fourth at 136 — one
-ragged card in five. A line of its own is **136px for all five and wraps on
-none**.
-
 **Two intermediate shapes came before it, and the history is the argument:**
 
 ```
@@ -944,8 +986,14 @@ Birkat Kohanim: <three words>
 
 Giving every count its name killed both sub-rows. Then the four would not
 sit two to a line: at 390px the blessing word wrapped to a line by itself,
-`(וְיִשְׁמְרֶךָ)` orphaned in brackets. **One count to a line, 108px, and
-nothing wraps.** The author chose it from a render of both.
+`(וְיִשְׁמְרֶךָ)` orphaned in brackets. **One count to a line** was chosen
+from a render of both.
+
+This note then said *"108px, and nothing wraps"*, which was wrong and stayed
+wrong through several rewrites: the same orphan was still there at the
+default size on 156 days of 400, because the Birkat Kohanim line is 230px
+against a 208px column. **A wrap was being measured where an orphan was the
+fault.** See the nbsp list above.
 
 **Neither the transliteration nor the blessing's other two words are on the
 face.** No line carries a transliteration, and the detail states
@@ -971,11 +1019,15 @@ returned twice under two names, so there is only ever one number to label.
 `flat()` is `innerText`, so the `<br>`s arrive as single spaces and the four
 lines read as one run.
 
-- the **calendar probe**, `/Name (\d+) \((\S+)\) Cycle \d+/`, assembled
-  name-first to match the calendar cell. Matched to the current wording
-  rather than widened to accept the old — this probe caught the Day→Name
-  rename, and a probe that accepts every past spelling catches no future one.
-  It fails loudly.
+- the **calendar probe**, `/Name (\d+) \((\S+)\)[\s\S]*?Cycle \d+/`,
+  assembled name-first to match the calendar cell. It fails loudly, and
+  **it did**: it required the Name and the Cycle to be ADJACENT, and the
+  regrouping into one nest moved the Mishmar and the Word between them. The
+  bridge is non-greedy now — the shape Hod's own probe uses — so a line
+  inserted between the two cannot unmatch both, while a face that loses its
+  Cycle still fails. Matched to the current wording rather than widened to
+  accept the old: this probe caught the Day→Name rename, and a probe that
+  accepts every past spelling catches no future one.
 - the **leap sweep's `name:`**, for check (d) *the 72 Names hold across each
   microcosm*. This one **failed silently**, and did for a long time: its
   pattern was still `/Day (\d+) · Cycle (\d+) of 5/`, wording the face had
@@ -1162,29 +1214,37 @@ once went untested, and how my first attempt to find the floor reported that
 ### Gevurah reads one count to a line, with the English
 
 ```
-Season 1 (Eagle — נֶשֶׁר)
+Letter 12 (Lamed — ל)
 Face 4 (Lion — אַרְיֵה)
-Letter 1 (Alef — א)
-Eicha אֵיכָה 1:1
+Season 1 (Eagle — נֶשֶׁר)
+Eicha אֵיכָה 4:12
+    לֹא הֶאֱמִינוּ מַלְכֵי־אֶרֶץ …
+    The kings of the earth believed not …
 ```
 
-**Largest first — the one card in the ten that reads this way.** The others
-go small to large (Binah's Day, Week, Cycle; Chesed's Name, Cycle). This one
-is deliberately the exception, at the author’s ask: *"In Gevurah, I would
-change the order, having Season, Face, Letter, Eicha."*
+**Small to large, like every other card** — Binah's Day, Week, Cycle;
+Chesed's Name, Mishmar, Word, Cycle; Netzach's Day, Level, Cycle.
 
-**The reason is the line underneath. The day’s letter IS the letter of its
-Eicha verse** — that is why the chapter and the quarter share a shape — so the
-Letter line wants to sit directly above the Eicha reference rather than three
-lines above it. Read downward, the face nests outward-in and lands on the
-text: which season, which of its four faces, which of that face’s twenty-two
-letters, and then the verse that letter opens.
+**It was largest-first for a few days and has come back**, at the author's
+ask both times: *"In Gevurah, I would change the order, having Season, Face,
+Letter, Eicha"*, and then *"Gevurah's order is different than all the rest.
+I'm not sure I like that."* The second reading won, so **do not reverse it
+again without being asked.**
 
-It is `lines.reverse()` rather than a rewrite, so the break-day and microcosm
-branches — which push fewer lines — follow without a second path. **The
-break-day’s plain Day moved below the Season line** with it: it stands in the
-Letter’s place, and above the Season it would have been the one line going
-the other way.
+What the reversal bought was **adjacency**: the day's letter IS the letter of
+its Eicha verse — that is why the chapter and the quarter share a shape — so
+the Letter line stood directly above the Eicha reference rather than three
+lines above it. That is given up here, and **the Hebrew of the verse is what
+replaces it**: the verse opens with the day's own letter, so the connection
+is now made by the text itself rather than by the stacking. In the English it
+could not be seen at all.
+
+It is `lines.join()` on an array pushed Letter, Face, Season, so the
+break-day and microcosm branches — which push fewer lines — follow without a
+second path. There was a `lines.reverse()` there while the order was
+inverted. **The break-day's plain Day sits ABOVE the Season line**, standing
+where the Letter it replaces would stand; it moved below for the reversal and
+comes back up with the order.
 
 The one-count-to-a-line shape is Chesed's, and the author asked for that
 directly too. Before either, it was two lines —
@@ -1197,6 +1257,27 @@ Here the creatures and the letters have English names the card uses in prose,
 and the author asked for both: *"I think this one should have the English,
 too."*
 
+#### The Eicha verse carries its Hebrew, with the translation under it
+
+`eichaFor` returns a `textHe` beside its `text`, from `EICHA_HE`, which was
+already in the file and already read by the verse window — nothing was
+written in. `.eicha-verse-he` sits above `.eicha-verse`, which is **the shape
+Chochmah's acrostic verse has always had**: the Hebrew at reading size in
+`--ink`, the translation under it smaller, italic and `--ink-mid`.
+
+**The acrostic is the reason.** The face names the day's letter, and the
+English cannot show a letter a verse opens with — so the one line that bears
+out the Letter line was the one the card did not carry.
+
+`letter-spacing: 0` on that class is **not decoration**: `.tag` and the Latin
+small-caps labels on these cards are tracked, and the `tracking` check in
+`check.mjs` fails on any letterspaced Hebrew. It has failed that way twice
+already.
+
+**The break-days have no Hebrew verse and must not get one.** They read Eicha
+5 whole — twenty-two verses — so `eichaFor` returns no `text` for them at all,
+and the Hebrew follows the same guard.
+
 **The letter's English comes from `SINGLE_LETTERS_22` by glyph, never by
 index.** Eicha 2, 3 and 4 set פ before ע, so the day's position in the
 twenty-two is not its position in the alef-bet. Checked: 461 days, all 22
@@ -1208,9 +1289,10 @@ the day that is its own says `Face 1 (Eagle — נֶשֶׁר, its own)`. Not *",
 season's own"*: that wrapped the line in two, which costs more than the
 repeat it explains. `f.own` is the flag `seasonFaceOf` already sets.
 
-**A break-day keeps the plain day and the Chaya**, the Season first now:
-`Season 4 (Lion — אַרְיֵה)` over `Day 69`. It has neither letter nor face — that is what a
-break-day is — and which joint it is stays in the detail under *This day*.
+**A break-day keeps the plain day and the Chaya**, the Day first:
+`Day 69` over `Season 4 (Lion — אַרְיֵה)`. It has neither letter nor face —
+that is what a break-day is — and which joint it is stays in the detail under
+*This day*.
 
 **No tag on the face, and no body rows.** The tag is at the foot in
 `#gevurah-tags`, parallel to Binah's — on the face its `Season 1` read
@@ -1612,10 +1694,35 @@ right and the code was wrong**, which is the reverse of the usual rot here.
 The face now reads one count to a line with the pair of times under it:
 
 ```
+Day 19 (Korbanot · Taharah)
 Cycle 3 (Zemanim — Times)
 עת להרוג ועת לרפוא — a time to kill, and a time to heal
 [ Cycle 3 of 14 · Day 19 of 28 ]
 ```
+
+**The DAY names its book too, and for a long time it named nothing.** The
+round's number had a name and the day's number had none anywhere on the card
+— the same fault Netzach had, where a count stood in a row with no number to
+it. The author asked it outright: *"If it's Day 24 of 28, isn't there a book
+(or books) of Yad Chazakah connected to the day?"*
+
+There is, and the two counts are more alike than they look. The 84
+subsections **march through the fourteen books in order**, about two days to
+a book, so the day sits in one book or straddles two: **19 of the 28 days
+fall inside one, 9 across two, and none across three** — which is why the
+line is always short enough. So the whole Yad is read at two speeds at once,
+the fourteen books once over the year and all fourteen again every
+twenty-eight days, and the face now says both.
+
+Smallest count first, as every other card reads. **The day's three chapters
+themselves are still not on the face**: they wear a ✡ and are gathered in
+Stars, and a companion belongs in one place. This names the book they fall
+in, not the chapters.
+
+`Day N (…)` carries non-breaking spaces, as Chesed's two long lines
+do. A day that straddles two books is 211px against the 208px column at the
+default size and 270 at the largest, so it must break at the middot between
+the two books and nowhere else.
 
 On the doubled Adar cycle both are drawn in full, each with its number, its
 book and its own pair of times. **The et carries no number of its own** — the
