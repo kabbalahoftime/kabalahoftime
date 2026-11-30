@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v407**; the next is v408.
+nobody. Currently **v408**; the next is v409.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1320,6 +1320,31 @@ out the Letter line was the one the card did not carry.
 small-caps labels on these cards are tracked, and the `tracking` check in
 `check.mjs` fails on any letterspaced Hebrew. It has failed that way twice
 already.
+
+**The translation takes Chochmah's rule exactly** — `0.82rem`, a 1.5 line,
+italic in `--ink-mid` — at the author's ask: *"The font for the English
+translation of Eicha should be smaller, to match Acrostics in Chochma."*
+
+Measured side by side before changing it. At the **default** size the two were
+already within 0.1px, 13.0 against 13.12, so nothing was wrong there:
+
+| | normal | large | larger |
+| --- | --- | --- | --- |
+| Chochmah's translation | 13.12 | 13.12 | 13.12 |
+| Eicha's, before | 13.0 | 14.95 | **16.9** |
+| Eicha's, after | 13.12 | 13.12 | 13.12 |
+
+**`rem` is the whole of the difference.** The app scales text with
+`calc(Npx * var(--ts))`; a `rem` is measured against the root, which `--ts`
+does not touch. So Chochmah's translation is **frozen at 13.12px** at every
+setting, and matching it takes the freeze along.
+
+**That is a real cost, and it is written down rather than hidden:** a reader
+who turns the text up now gets no larger a translation on either card. The
+two are wrong in the same way instead of differently, which is what was
+asked. Making the pair scale together is a change to Chochmah as well and has
+not been made. Checked after: 340 days with a translation, **0 overflow at
+all three sizes**.
 
 **The break-days have no Hebrew verse and must not get one.** They read Eicha
 5 whole — twenty-two verses — so `eichaFor` returns no `text` for them at all,

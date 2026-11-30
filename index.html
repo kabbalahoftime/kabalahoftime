@@ -1512,13 +1512,28 @@ cursor: help;
 /* The day's verse of Eicha, under its reference on the Gevurah card. Set in
    the reading face rather than the label size: it is text to be read, not a
    caption on a number. */
+/* THE SAME RULE CHOCHMAH'S ACROSTIC TRANSLATION USES, at the author's ask:
+   0.82rem and a 1.5 line, italic in --ink-mid. Measured side by side before
+   changing it — at the DEFAULT size the two were already within 0.1px, 13.0
+   against 13.12, so nothing was wrong there.
+
+   The mismatch is at the other two settings, and `rem` is the whole of it:
+   the app scales text with calc(Npx * var(--ts)), and a rem is measured
+   against the root instead, which --ts does not touch. So Chochmah's
+   translation is FROZEN at 13.12px while this one grew to 14.95 and 16.9.
+   Matching means taking the freeze with it.
+
+   That is a real cost, not a tidy-up: a reader who turns the text up gets no
+   larger a translation on either card. Both are now wrong in the same way
+   rather than differently, which is what was asked for; making the pair
+   scale together is a change to Chochmah as well and has not been made. */
 .eicha-verse {
 font-family: 'Cormorant Garamond', serif;
-font-size: calc(13px * var(--ts, 1));
-line-height: 1.6;
+font-size: 0.82rem;
+line-height: 1.5;
 color: var(--ink-mid);
 font-style: italic;
-margin: 4px 0 2px;
+margin: 2px 0 2px;
 }
 /* The same verse in Hebrew, above the translation, as Chochmah sets its
    acrostic verse. letter-spacing:0 is not decoration: `.tag` and the Latin
