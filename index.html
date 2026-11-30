@@ -25921,18 +25921,29 @@ content: ''; float: right; width: 30px; height: 1em;
         // Word 1" says neither which blessing nor whose, and the detail that
         // did say it is filed into a pane by _paneTakeFace, so most readers
         // never reach it.
-        // \u00a0 INSIDE EACH CLAUSE, so the only place this line can break is
-        // the " \u00b7 ", which is what _wingLine on Gevurah already does. This
-        // is the longest line on the card \u2014 230px against a 208px column at
-        // the default size, on 156 days of 400 \u2014 and left to break where it
-        // liked it put "(\u05d5\u05b0\u05d9\u05b4\u05e9\u05b0\u05c1\u05de\u05b0\u05e8\u05b6\u05da\u05b8)" alone on a row, a bracketed Hebrew
-        // word orphaned from the count that opened it. That exact orphan is
-        // what killed an earlier shape of this face; it had come back and was
-        // shipping. Broken at the middot the number keeps its own word:
-        //   Birkat Kohanim \u00b7
-        //   Word 3 (\u05d5\u05b0\u05d9\u05b4\u05e9\u05b0\u05c1\u05de\u05b0\u05e8\u05b6\u05da\u05b8)
+        // ALL THREE OF THE CYCLE'S WORDS, with the day's own in gold \u2014 the
+        // author's ask, and the shape the detail row has always had. The
+        // bracket held the one word alone for a while, which said which word
+        // without showing what it is a third of.
+        //
+        // It costs almost nothing in width, because two of the fifteen are
+        // \u05d4\u05f3: measured over all five cycles, three words are at most 146px
+        // against a 208px column where one was already 50. So the Hebrew is
+        // PINNED \u2014 it can never overflow, and pinned it cannot break between
+        // two of the three and strand one, which is the orphan this line has
+        // produced before.
+        //
+        // \u00a0 holds "Birkat Kohanim" and "Word N" each together, but NOT the
+        // bracket to the number: the line is meant to break before it.
+        //   normal / large   Birkat Kohanim \u00b7 Word 3
+        //                    (\u05d9\u05b0\u05d1\u05b8\u05e8\u05b6\u05db\u05b0\u05da\u05b8 \u05d4\u05f3 \u05d5\u05b0\u05d9\u05b4\u05e9\u05b0\u05c1\u05de\u05b0\u05e8\u05b6\u05da\u05b8)
+        //   larger           the prefix is 215px on its own, so it takes a
+        //                    third row rather than splitting the Hebrew
         `Birkat\u00a0Kohanim \u00b7 Word\u00a0<strong>${bkIdx + 1}</strong>` +
-        `\u00a0(<bdi lang="he" style="font-size:1.1em;color:var(--ink)">${bkWords[bkIdx]}</bdi>)<br>` +
+        ` (<bdi lang="he" style="font-size:1.1em;color:var(--ink);white-space:nowrap">` +
+        bkWords.map((w, i) => i === bkIdx
+          ? `<span style="color:var(--gold)">${w}</span>` : w).join(' ') +
+        `</bdi>)<br>` +
         // THE CYCLE IS OUTERMOST, AND THE SOUL STANDS IN ITS PARENTHESIS. The
         // cycle's name is its lobe \u2014 one of the five books \u2014 and the soul is
         // derived from the same cycle number and holds for all seventy-two

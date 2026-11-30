@@ -897,7 +897,7 @@ day's meditation is — the author's choice from three orders:
 ```
 Name 49 (והו)
 Mishmar 1 (יְהוֹיָרִיב)
-Birkat Kohanim · Word 3 (וְיִשְׁמְרֶךָ)
+Birkat Kohanim · Word 3 (יְבָרֶכְךָ ה׳ וְיִשְׁמְרֶךָ)   ← the third in gold
 Cycle 1 (בְּרֵאשִׁית · משה ואהרון)
 ```
 
@@ -938,13 +938,44 @@ the trick `_wingLine` on Gevurah already uses:
   enough without it. Two of the five souls are two words — משה ואהרון and
   רבי נחמן והחוזה — so the browser took the last break that fitted, which at
   `larger` was *inside the soul*, leaving `ואהרון)` alone on a row.
-- `Birkat Kohanim · Word N (…)` — **this one was a live fault,
-  not something the change introduced.** It is the longest line on the card,
-  230px against 208 on 156 days of 400 at the DEFAULT size, and it was putting
-  `(וְיִשְׁמְרֶךָ)` alone on a row — the exact orphan this file already records
-  as having killed an earlier shape of this face. It had come back and was
-  shipping. Broken at the middot, the number keeps its word:
-  `Birkat Kohanim ·` / `Word 3 (וְיִשְׁמְרֶךָ)`.
+- the Birkat Kohanim line — **this one was a live fault, not something the
+  change introduced.** It is the longest line on the card, 230px against 208
+  on 156 days of 400 at the DEFAULT size, and it was putting `(וְיִשְׁמְרֶךָ)`
+  alone on a row — the exact orphan this file already records as having
+  killed an earlier shape of this face. It had come back and was shipping.
+  The nbsp holds `Birkat Kohanim` and `Word N` each together but **not** the
+  bracket to the number: the line is meant to break before it.
+
+**The bracket holds all THREE of the cycle's words, with the day's own in
+gold** — the author's ask, and the shape the detail row has always had. It
+held the one word alone for a while, which said which word without showing
+what it is a third of.
+
+It costs almost nothing, because two of the fifteen words are `ה׳`:
+
+| | normal | large | larger |
+| --- | --- | --- | --- |
+| three words, widest of the five cycles | 112 | 129 | **146** |
+| one word, widest | 50 | 57 | 65 |
+| the prefix `Birkat Kohanim · Word N` | 166 | 190 | **215** |
+
+So the Hebrew is **pinned**, as the soul is: at 146px against a 208px column
+it can never overflow, and pinned it cannot break between two of the three
+and strand one. At `normal` and `large` the line is two rows, the prefix then
+the bracket; at `larger` the prefix alone is 215px, so it takes a third row
+rather than splitting the Hebrew.
+
+Checked over 368 ordinary days: **all fifteen cycle-word pairs seen, the gold
+word is the day's own on every one**, every bracket holds all three, and no
+overflow at any size.
+
+**The nbsp is a trap for hand-written probes, and it caught me at once.** A
+probe matching `/Cycle (\d)/` with an ordinary space does **not** match a
+`Cycle` followed by U+00A0, so it returns null and the check quietly compares
+nothing — the silent-failure shape this file already warns about. `check.mjs`
+is safe only because every reader of these lines normalises first: `flat()`
+is `innerText.replace(/\s+/g, ' ')`, the leap sweep's `chesed` does the same,
+and JS `\s` matches U+00A0. **Any new probe must normalise too.**
 
 **The day of Av is not on the face.** A bare date standing among four counts
 of today read as *today's* date, which is what took the soul off the face the
