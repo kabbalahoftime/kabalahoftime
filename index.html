@@ -25941,8 +25941,20 @@ content: ''; float: right; width: 30px; height: 1em;
         //                    third row rather than splitting the Hebrew
         `Birkat\u00a0Kohanim \u00b7 Word\u00a0<strong>${bkIdx + 1}</strong>` +
         ` (<bdi lang="he" style="font-size:1.1em;color:var(--ink);white-space:nowrap">` +
+        // GOLD IS NOT ENOUGH ON ITS OWN HERE, so the day's word carries
+        // weight as well. --gold is #5f490d against --ink #1e1a14: on a
+        // vocalized Hebrew word at this size the two read as one colour, and
+        // the author could not tell which of the three was marked. Rendered
+        // side by side, gold alone was invisible and gold at 600 was plain
+        // at a glance; dimming the other two was tried and does less, and it
+        // would be dimming words of the blessing.
+        //
+        // 600 is a REAL weight, not a synthesized one: the Hebrew file is a
+        // variable face declared `font-weight: 300 700`, and the Cormorant
+        // Garamond Hebrew range these cards draw in covers 300 to 600. Faux
+        // bold would have thickened the nikud into the letters.
         bkWords.map((w, i) => i === bkIdx
-          ? `<span style="color:var(--gold)">${w}</span>` : w).join(' ') +
+          ? `<span style="color:var(--gold);font-weight:600">${w}</span>` : w).join(' ') +
         `</bdi>)<br>` +
         // THE CYCLE IS OUTERMOST, AND THE SOUL STANDS IN ITS PARENTHESIS. The
         // cycle's name is its lobe \u2014 one of the five books \u2014 and the soul is
@@ -26033,7 +26045,7 @@ content: ''; float: right; width: 30px; height: 1em;
          : `a fissure — the parting between the ${CHESED_LOBES[ayinBetInfo.afterCycle - 1].book} lobe and the ${CHESED_LOBES[ayinBetInfo.afterCycle].book}`}</span></div>
        ${ayinBetInfo.isBreak ? '' : `<div style="font-size:0.82em;color:var(--ink-mid);margin-top:2px;padding-left:2px;">Cycle ${ayinBetInfo.cycle} of 5 · Name ${ayinBetInfo.dayInCycle} of 72</div>`}
        ${ayinBetInfo.isBreak || !_cycleSoul ? '' : `<div style="font-size:0.82em;color:var(--ink-mid);margin-top:2px;padding-left:2px;">Soul of the cycle: <span style="font-size:1.1em;color:var(--ink)">${_cycleSoul.he}</span> — ${_cycleSoul.soul}${_cycleSoul.soul2 ? ` and ${_cycleSoul.soul2}` : ''} · ${_cycleSoulDay} Av, the Nine Days read the other way round</div>`}
-       ${ayinBetInfo.isBreak ? '' : `<div style="font-size:0.82em;color:var(--ink-mid);margin-top:2px;padding-left:2px;">Birkat Kohanim · this cycle: <span style="font-size:1.15em;color:var(--ink)">${bkWords.map((w, i) => i === bkIdx ? `<span style="color:var(--gold)">${w}</span>` : w).join(' ')}</span> <span style="font-size:0.9em">· one word each 24 days</span></div>`}
+       ${ayinBetInfo.isBreak ? '' : `<div style="font-size:0.82em;color:var(--ink-mid);margin-top:2px;padding-left:2px;">Birkat Kohanim · this cycle: <span style="font-size:1.15em;color:var(--ink)">${bkWords.map((w, i) => i === bkIdx ? `<span style="color:var(--gold);font-weight:600">${w}</span>` : w).join(' ')}</span> <span style="font-size:0.9em">· one word each 24 days</span></div>`}
        ${ayinBetInfo.isBreak ? '' : `<div style="font-size:0.82em;color:var(--ink-mid);margin-top:2px;padding-left:2px;">Mishmar ${bkMishmarNum} of 24: <span style="font-size:1.1em;color:var(--ink)">${bkMishmar.he}</span> — ${bkMishmar.en} · <a href="https://www.sefaria.org/I_Chronicles.24" target="_blank" style="color:var(--gold)">I Divrei HaYamim 24</a></div>`}
        <div style="font-size:0.82em;color:var(--ink-mid);margin-top:2px;padding-left:2px;">Shemot 14:19–21 · חסד = 72</div>
        <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">` +

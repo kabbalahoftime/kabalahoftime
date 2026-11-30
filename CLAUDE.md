@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v406**; the next is v407.
+nobody. Currently **v407**; the next is v408.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -968,6 +968,22 @@ rather than splitting the Hebrew.
 Checked over 368 ordinary days: **all fifteen cycle-word pairs seen, the gold
 word is the day's own on every one**, every bracket holds all three, and no
 overflow at any size.
+
+**Gold alone did not mark it, and the author said so: *"one cannot tell that
+the first word is bold."*** `--gold` is `#5f490d` against `--ink` `#1e1a14`,
+and on a vocalized Hebrew word at this size the two read as one colour. The
+day's word carries `font-weight:600` as well now, in the detail row too.
+
+Rendered side by side, gold alone was invisible, gold at 600 was plain at a
+glance, and dimming the other two to `--ink-dim` did less — and would have
+meant dimming words of the blessing.
+
+**600 is a real weight, not a synthesized one.** The Hebrew file is a
+variable face declared `font-weight: 300 700`, and the Cormorant Garamond
+Hebrew range these cards draw in covers 300 to 600. Faux bold would have
+thickened the nikud into the letters. It costs **2px**: the widest pinned run
+goes 146 → 148 at `larger`, against a 208px column, with no overflow on any
+of 368 days at any size.
 
 **The nbsp is a trap for hand-written probes, and it caught me at once.** A
 probe matching `/Cycle (\d)/` with an ordinary space does **not** match a
