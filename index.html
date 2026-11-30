@@ -26169,7 +26169,22 @@ content: ''; float: right; width: 30px; height: 1em;
       lines.push(`Season <strong>${pl.season}</strong> ` +
         (f ? `(${chayah.en} &mdash; ${_gevHeb(chayah.he)})`
            : `(<span id="gevurah-day-face">${chayah.en} &mdash; ${_gevHeb(chayah.he)}</span>)`));
-      return lines.join('<br>');
+      // SEASON, FACE, LETTER — largest first, which is the author's order
+      // and the one card in the ten that reads this way. The other faces go
+      // small to large (Binah's Day, Week, Cycle; Chesed's Name, Cycle), and
+      // this one is deliberately the exception.
+      //
+      // The reason is the line underneath. The day's letter IS the letter of
+      // its Eicha verse — that is why the chapter and the quarter share a
+      // shape — so the Letter line wants to sit directly above the Eicha
+      // reference, not three lines above it. Read downward the face now
+      // nests outward-in and lands on the text: which season, which of its
+      // four faces, which of that face's twenty-two letters, and then the
+      // verse that letter opens.
+      //
+      // Reversed rather than rewritten, so the break-day and microcosm
+      // branches — which push fewer lines — follow without a second path.
+      return lines.reverse().join('<br>');
     })();
     // The book's own name beside the English, as every other book on these cards
     // is named — Bekhorot בְּכוֹרוֹת on Hod, the Tanach reading on its own line.
@@ -26262,10 +26277,13 @@ content: ''; float: right; width: 30px; height: 1em;
       //
       // A BREAK-DAY KEEPS THE PLAIN DAY. It has neither letter nor face —
       // that is what a break-day is — so _gevFaceHtml gives it the Season
-      // line alone, and the day goes above it. Which joint it is stays in the
+      // line alone, and the day goes BELOW it, where the Letter it stands in
+      // place of would have been. It sat above while the face read small to
+      // large; with the face reading Season, Face, Letter it would have been
+      // the one line going the other way. Which joint it is stays in the
       // detail, under "This day", where the standing rule puts it.
-      : (seasonInfo.breakAt ? `Day <strong>${seasonInfo.dayIn}</strong><br>` : '') +
-        _gevFaceHtml +
+      : _gevFaceHtml +
+        (seasonInfo.breakAt ? `<br>Day <strong>${seasonInfo.dayIn}</strong>` : '') +
         // NO TAG, and no body rows.
         //
         // The tag said "Season 1 · Day 70 of 91" and the face now says the

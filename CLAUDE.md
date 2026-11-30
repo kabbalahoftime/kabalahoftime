@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v404**; the next is v405.
+nobody. Currently **v405**; the next is v406.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1162,12 +1162,32 @@ once went untested, and how my first attempt to find the floor reported that
 ### Gevurah reads one count to a line, with the English
 
 ```
-Letter 1 (Alef — א)
-Face 4 (Lion — אַרְיֵה)
 Season 1 (Eagle — נֶשֶׁר)
+Face 4 (Lion — אַרְיֵה)
+Letter 1 (Alef — א)
+Eicha אֵיכָה 1:1
 ```
 
-Chesed's shape, and the author asked for it directly. It was two lines —
+**Largest first — the one card in the ten that reads this way.** The others
+go small to large (Binah's Day, Week, Cycle; Chesed's Name, Cycle). This one
+is deliberately the exception, at the author’s ask: *"In Gevurah, I would
+change the order, having Season, Face, Letter, Eicha."*
+
+**The reason is the line underneath. The day’s letter IS the letter of its
+Eicha verse** — that is why the chapter and the quarter share a shape — so the
+Letter line wants to sit directly above the Eicha reference rather than three
+lines above it. Read downward, the face nests outward-in and lands on the
+text: which season, which of its four faces, which of that face’s twenty-two
+letters, and then the verse that letter opens.
+
+It is `lines.reverse()` rather than a rewrite, so the break-day and microcosm
+branches — which push fewer lines — follow without a second path. **The
+break-day’s plain Day moved below the Season line** with it: it stands in the
+Letter’s place, and above the Season it would have been the one line going
+the other way.
+
+The one-count-to-a-line shape is Chesed's, and the author asked for that
+directly too. Before either, it was two lines —
 three numbers, then the day's name, `Eagle's Face of the Lion אַרְיֵה · א` —
 which **wrapped at 390px and left `· א` stranded on a line of its own**.
 
@@ -1188,8 +1208,8 @@ the day that is its own says `Face 1 (Eagle — נֶשֶׁר, its own)`. Not *",
 season's own"*: that wrapped the line in two, which costs more than the
 repeat it explains. `f.own` is the flag `seasonFaceOf` already sets.
 
-**A break-day keeps the plain day and the Chaya**: `Day 69` over
-`Season 4 (Lion — אַרְיֵה)`. It has neither letter nor face — that is what a
+**A break-day keeps the plain day and the Chaya**, the Season first now:
+`Season 4 (Lion — אַרְיֵה)` over `Day 69`. It has neither letter nor face — that is what a
 break-day is — and which joint it is stays in the detail under *This day*.
 
 **No tag on the face, and no body rows.** The tag is at the foot in
