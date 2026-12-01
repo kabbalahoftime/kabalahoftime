@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v408**; the next is v409.
+nobody. Currently **v409**; the next is v410.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1504,6 +1504,51 @@ holds a short name and two or three Hebrew words.
 **The full English of each commandment is not lost**: it is stated in the
 detail, under `Commandment N`, which is where Chesed and Gevurah keep what
 will not fit a face.
+
+#### The forty-first day is not a commandment
+
+It carried **"Do Not Covet"** — the tenth — because `commandmentDay` folds 41
+to 10, and it shipped that way for a long time. The author named it: *"Day 41
+in Netzach is supposed to be Yechidah. The commandment is no longer 'Do Not
+Covet', it's the day Moshe comes down from Mount Sinai."*
+
+**Two places in this file already said so while the face said otherwise.**
+The card's own ⓘ: *"41 days = the count from Rosh Chodesh Elul through Yom
+Kippur, the original 40 days Moshe stood on Sinai plus the day of
+receiving."* And the monthly calendar's own reader gives day 41 `Yechidah`
+and `between the cycles` rather than naming a commandment. Only the card
+disagreed — **the same shape as the Malchut Yad fault, where the prose was
+right and the code was wrong.**
+
+```
+Day 41 (Moshe Comes Down — וַיְהִי בְּרֶדֶת מֹשֶׁה מֵהַר סִינַי)
+Yechidah — יְחִידָה
+Cycle 1 (I Am the Lord — אָנֹכִי ה׳ אֱלֹהֶיךָ)
+```
+
+`NETZACH_41ST` sits beside `TEN_COMMANDMENTS` and `dayCmd` picks it on the
+forty-first, so **the face, the detail's row and the exported fields all
+change together**. `commandmentDay` still folds 41 to 10 and is left alone:
+the calendar reads it and already handles the forty-first itself.
+
+**Shemot 34:29, which is the SECOND luchot** — the descent the ⓘ's own Yom
+Kippur reckoning lands on. Not 32:15, which is the first set, the one he
+broke. A contiguous run from the verse's own opening, the rule the ten
+commandments' Hebrew is kept under.
+
+**The level line carries no number, and that is the point.** Yechidah in Adam
+Kadmon stands *above* the four rather than after them — the ⓘ's own "the
+forty-first above all four" — so there is no fifth level to count, and
+`Math.ceil(41 / 10)` would index one that is not there. The line is the name
+and its Hebrew and nothing else, the shape Gevurah's break-day keeps.
+
+The detail's heading reads `The forty-first day` in place of
+`Commandment N`, since `NETZACH_41ST` carries no number.
+
+Checked: **7 forty-first days in the year, none saying Covet, all naming
+Yechidah**, and no ordinary day claiming it. Swept 1120 days at all three
+text sizes — **0 overflow**, and the leap branch's own day-55 Yechidah
+untouched.
 
 **The openings are fuller than the one or two words they carried first** —
 the author's ask, *"I think the Hebrew commandments could have more words"* —

@@ -6587,6 +6587,31 @@ content: ''; float: right; width: 30px; height: 1em;
     { num: 10, commandment: 'Do Not Covet',               theme: 'Complete Trust in G-d',         text: 'You shall not covet…', he: 'לֹא תַחְמֹד בֵּית רֵעֶךָ' }
   ];
 
+  // THE FORTY-FIRST DAY IS NOT A COMMANDMENT, and it carried the tenth for a
+  // long time because `commandmentDay` folds 41 to 10. The author named it:
+  // "Day 41 in Netzach is supposed to be Yechidah. The commandment is no
+  // longer 'Do Not Covet', it's the day Moshe comes down from Mount Sinai."
+  //
+  // TWO PLACES IN THIS FILE ALREADY SAID SO while the face said otherwise.
+  // The card's own ⓘ: "41 days = the count from Rosh Chodesh Elul through
+  // Yom Kippur, the original 40 days Moshe stood on Sinai plus the day of
+  // receiving." And the monthly calendar's own reader gives day 41
+  // "Yechidah" and "between the cycles" rather than a commandment. Only the
+  // card disagreed — the same shape as the Malchut Yad fault, where the
+  // prose was right and the code was wrong.
+  //
+  // Shemot 34:29, which is the SECOND luchot — the descent the ⓘ's own Yom
+  // Kippur reckoning lands on. Not 32:15, which is the first set, the one he
+  // broke. A contiguous run from the verse's own opening, the rule the ten
+  // commandments' Hebrew above is kept under.
+  const NETZACH_41ST = {
+    num: null,
+    commandment: 'Moshe Comes Down',
+    theme: 'Receiving the Torah',
+    text: 'And it came to pass, when Moshe came down from Mount Sinai, with the two tablets of the testimony in Moshe’s hand (Shemot 34:29)',
+    he: 'וַיְהִי בְּרֶדֶת מֹשֶׁה מֵהַר סִינַי'
+  };
+
   // Inverse of gregToJDN: converts a Julian Day Number to a Gregorian Date object.
   function jdnToGreg(jdn) {
     const a = jdn + 32044;
@@ -26990,7 +27015,13 @@ content: ''; float: right; width: 30px; height: 1em;
       ? `Cycles ${_cycleItems[0]} &amp; ${_cycleItems[1]} of 10`
       : `Cycle ${cy41v.cycle} of 10`;
     const cycleCmd = CYCLE_COMMANDMENTS[(cy41v.cycle - 1) % 9];
-    const dayCmd   = TEN_COMMANDMENTS[cy41v.commandmentDay - 1];
+    // ONE LOOKUP, so the face, the detail and the exported fields below all
+    // change together. `commandmentDay` still folds 41 to 10 — it is read by
+    // the calendar, which already handles the forty-first itself — so the
+    // substitution is made here rather than there.
+    const dayCmd   = cy41v.day === 41
+      ? NETZACH_41ST
+      : TEN_COMMANDMENTS[cy41v.commandmentDay - 1];
 
     // 54 parashiyot for leap year 55-day cycles (days 1–54); day 55 = Yechidah
     const NETZACH_54_PARASHIYOT = [
@@ -27208,9 +27239,24 @@ content: ''; float: right; width: 30px; height: 1em;
       const _netzSoul = (cy41v.soulLevel || '').split(' / ')[0];
       cards[5].querySelector('.sefirah-main-text').innerHTML =
         _netzLine('Day', _netzInLevel, dayCmd.commandment, dayCmd.he, 'netzach-day-face') + `<br>` +
+        // THE FORTY-FIRST NAMES YECHIDAH, and it named nothing here before.
+        // The level slot was simply skipped on that day, so the one thing
+        // the day IS went unsaid on the card while the calendar and the ⓘ
+        // both said it — the author's ask, "Day 41 in Netzach is supposed to
+        // be Yechidah."
+        //
+        // NO NUMBER, because there is no fifth level: Yechidah in Adam
+        // Kadmon stands ABOVE the four rather than after them, which is what
+        // the ⓘ means by "the forty-first above all four", and Math.ceil(41 /
+        // 10) would index a fifth that is not there. So the line carries the
+        // name and its Hebrew and nothing else — the shape Gevurah's
+        // break-day keeps, where what cannot be counted is simply stated.
         (_netzLevel
           ? _netzLine('Level', _netzLevel, _netzSoul, SOUL_LEVEL_HE[_netzSoul]) + `<br>`
-          : '') +
+          : `<strong>${_netzSoul}</strong>` +
+            ` <span style="color:var(--ink-mid)">&mdash;</span> ` +
+            `<bdi lang="he" style="font-family:'Frank Ruhl Libre',serif;` +
+            `font-size:1.05em">${SOUL_LEVEL_HE[_netzSoul] || ''}</bdi><br>`) +
         _netzLine('Cycle', cy41v.cycle,
                   _netzCycName || cycleCmd.commandment, _netzCycHe);
       cards[5].querySelector('.sefirah-sub-text').innerHTML = '';
@@ -27238,7 +27284,7 @@ content: ''; float: right; width: 30px; height: 1em;
          <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">
          
          
-         <div style="margin-bottom:10px;"><div style="font-size:0.78rem;color:var(--gold-mid);font-style:italic;font-weight:500;margin-bottom:3px;">Commandment ${dayCmd.num}</div><div style="color:var(--ink-mid);font-size:0.88rem;">“${dayCmd.text}”</div></div>
+         <div style="margin-bottom:10px;"><div style="font-size:0.78rem;color:var(--gold-mid);font-style:italic;font-weight:500;margin-bottom:3px;">${dayCmd.num ? `Commandment ${dayCmd.num}` : 'The forty-first day'}</div><div style="color:var(--ink-mid);font-size:0.88rem;">“${dayCmd.text}”</div></div>
          <div style="margin-bottom:10px;"><div style="font-size:0.78rem;color:var(--gold-mid);font-style:italic;font-weight:500;margin-bottom:3px;">Soul Level</div><div style="color:var(--ink-mid);font-size:0.88rem;">${cy41v.soulLevel.split(' / ')[0]} · ${cy41v.day === 41 ? 'the forty-first' : ['','1st','2nd','3rd','4th'][Math.ceil(cy41v.day / 10)] + ' of 4'} · ${cy41v.soulLevel.split(' / ')[1]}</div></div>
          
          
