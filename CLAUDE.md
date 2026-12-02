@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v409**; the next is v410.
+nobody. Currently **v410**; the next is v411.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1147,7 +1147,9 @@ already states:
 - **Yesod** carried four things — label, letter in English, letter in Hebrew,
   tzaddik. The English name went; the detail says `Cycle 2: Vav`. What is
   left reads as Binah and Gevurah read, the name then its Hebrew, and the
-  name here is the tzaddik: `Parasha 1 (Moshe — ש)`.
+  name here is the tzaddik: `Parasha 1 (Moshe — ש)`. **On five of the eight the Hebrew
+  was not drawn at all** — see *Five of Yesod's eight letters were missing*
+  below.
 - **Chochmah's set line** names *two* letters, so English and Hebrew together
   made it twice the day line's length. It is Hebrew alone — `Cycle 4 (ז & ח)`
   — while the day's own letter keeps both, because that is the one being
@@ -1165,6 +1167,56 @@ inline *box*, not per line, so a probe built on it reported "10 rows" for a
 three-word line and would have sent the fix in the wrong direction. Count
 lines by dividing the rendered height by a one-line reference in the same
 styles.
+
+#### Five of Yesod's eight letters were missing, and nothing could see it
+
+The Shovavim face reads `Parasha 3 (Mordechai — ב)` — the Tzaddik and the
+letter of שובבים. **On five of the eight it drew the Tzaddik alone**, and had
+for as long as the line has existed. The author saw it: *"I think the Yesod,
+Shovavim cycle can add another element to the face along with the Tzadik; at
+least the Hebrew letter of Shovavim."*
+
+The glyph came from `SINGLE_LETTERS_22.find(l => l.letter === q.letter)`, and
+**the two tables do not name their letters the same way.** The qualities
+disambiguate, because שובבים ת"ת repeats a bet and a tav:
+
+```
+Shin  Vav  Beit (1)  Beit (2) (Heh)  Yud  Mem Sofit  Tav (1)  Tav (2)
+ ש    ו       ב             ב         י      ם          ת        ת
+```
+
+The twenty-two are named `Bet` and `Tav`, and hold **no final mem at all**.
+So only Shin, Vav and Yud ever matched: **14 of the 23 distinct lines in a
+year drew no Hebrew.**
+
+**Nothing caught it, and nothing could.** A missing letter reads as a line
+that simply has none — there is no gap, no error and no wrong value, so every
+check that reads the card passed. The comment over `qLine` even asserted the
+opposite: *"A letter that is not in the twenty-two simply draws without one;
+the sweep says none does."* The sweep had only ever looked at the first days
+of a cycle.
+
+Each quality carries its **own `he`** now, so a name with a disambiguator in
+it cannot cost the letter again. `q.letter` still holds the English name and
+is still what the detail and the script builder read.
+
+**The bracket is one `white-space:nowrap` unit.** With the letters restored
+the longest line — `Parasha 3 (Mordechai — ב)` — reaches 232px against the
+208px column at `larger`, and left to itself it broke after the name:
+
+```
+Parasha 3 (Mordechai        Parasha 3
+— ב)                        (Mordechai — ב)
+   left to itself              held together
+```
+
+an em dash leading a fragment, against a whole bracket on its own row. Safe
+to pin: Mordechai is the longest of the eight names and its bracket is
+**147px** at the largest size, so no line of this card can overflow.
+
+Checked: 380 days at all three text sizes — **0 lines missing Hebrew, 0
+overflow**, and `#yesod-day-face` still reads `Esther — ב`, so the ladder's
+meditation is unmoved.
 
 ### Where the day falls, in a tag
 
