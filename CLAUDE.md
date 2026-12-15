@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v411**; the next is v412.
+nobody. Currently **v412**; the next is v413.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1436,7 +1436,7 @@ names **that animal**:
 | | Chayah | posture | mark |
 | --- | --- | --- | --- |
 | Fall | Eagle נֶשֶׁר | קַל כַּנֶּשֶׁר | קַל |
-| Winter | Man אָדָם | עַז כַּנָּמֵר | עַז |
+| Winter | Man אָדָם | עַז כַּנָּמֵר | **כַּנָּמֵר** |
 | Spring | Ox שׁוֹר | רָץ כַּצְּבִי | **כַּצְּבִי** |
 | Summer | Lion אַרְיֵה | גִּבּוֹר כָּאֲרִי | גִּבּוֹר |
 
@@ -1444,6 +1444,15 @@ Each line then says only what the comparison adds, and none attaches a
 quality to a creature that has not got it. **Every mark is a word taken out
 of its own `posture`** — nothing is composed, and the four postures are the
 ones the advanced ⓘ already quotes.
+
+**TWO of the four take the animal, not one.** The Man shipped with `עַז` for
+one version — the quality, when a man is no more a leopard than an ox is a
+gazelle. The author caught it in a sentence: *"Why is Adam not כנמר"*. The
+comment in the code stated the rule correctly and the datum beside it broke
+it, which is the shape this file keeps recording — and the widths quoted for
+the change had **already assumed the leopard**, so the data disagreed with
+the rule and with the measurement it was signed off on. Fixing it moved no
+width: the widest line was never the Man's.
 
 Measured at 390px against the 208px column, widest of the four: the mark
 costs the same as a bare adjective (177 / 203 / 230) and far less than the
