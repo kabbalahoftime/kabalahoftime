@@ -26385,12 +26385,19 @@ content: ''; float: right; width: 30px; height: 1em;
       // met it on his own card, which is the whole case against it: an
       // explanation a reader has to have explained is not doing its work.
       //
-      // NO MARK ON A QUARTER THAT IS THE SEASON'S OWN, still. The reason is
-      // now only the repetition: that line already names the same creature
-      // as the Season line beneath it, so with a mark the two brackets would
-      // be identical, which is what ", its own" was there to prevent in the
-      // first place. Without the mark they differ, and the Season line is
-      // where the season's posture belongs anyway.
+      // EVERY FACE CARRIES ITS MARK, the season's own quarter included, at
+      // the author's word — he asked for the two lines to read alike:
+      //   Face 1 (Man — אָדָם · כַּנָּמֵר)
+      //   Season 2 (Man — אָדָם · כַּנָּמֵר)
+      // The mark was held off quarter 1 for one version, to keep the two
+      // brackets from being identical. They are identical now, and that is
+      // the point: quarter 1 IS the season's own face, so saying the same
+      // thing twice is the structure showing rather than a fault. It is the
+      // reading ", its own" was there to explain, left to stand on its own.
+      //
+      // It cannot overflow. The mark on an own quarter is the same string
+      // that creature already draws on its other three, so the widest
+      // bracket is unchanged — 172px at `larger` against a 208px column.
       //
       // The overflow that ", its own" plus a mark caused — 216px at `large`,
       // 245 at `larger`, on 23 and 86 days of 380 — cannot arise now that
@@ -26399,7 +26406,7 @@ content: ''; float: right; width: 30px; height: 1em;
       if (f) lines.push(`Face <strong>${pl.quarter}</strong> ` +
         `<span style="white-space:nowrap">(` +
         `<span id="gevurah-day-face">${f.en} &mdash; ${_gevHeb(f.he)}</span>` +
-        (f.own ? '' : _gevMark(f)) + `)</span>`);
+        _gevMark(f) + `)</span>`);
       lines.push(`Season <strong>${pl.season}</strong> ` +
         `<span style="white-space:nowrap">(` +
         (f ? `${chayah.en} &mdash; ${_gevHeb(chayah.he)}`

@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v413**; the next is v414.
+nobody. Currently **v414**; the next is v415.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1465,12 +1465,25 @@ costs the same as a bare adjective (177 / 203 / 230) and far less than the
 full posture (211 / 242 / 274, over at **every** size) or the English
 (253 / 290 / 329).
 
-**NO MARK ON A QUARTER THAT IS THE SEASON'S OWN**, and with `, its own` gone
-the reason is now only the repetition: that line already names the same
-creature as the Season line beneath it, so with a mark the two brackets would
-be **identical**, which is what `, its own` existed to prevent. Without it
-they differ, and the season's posture belongs on the Season line anyway. It
-holds on 86 days of 380 — one quarter in four, as it should.
+**EVERY FACE CARRIES ITS MARK, the season's own quarter included** — the
+author asked for the two lines to read alike:
+
+```
+Face 1 (Man — אָדָם · כַּנָּמֵר)
+Season 2 (Man — אָדָם · כַּנָּמֵר)
+```
+
+The mark was held off quarter 1 for one version, to keep the two brackets
+from being identical. **They are identical now, and that is the point:**
+quarter 1 IS the season's own face, so saying the same thing twice is the
+structure showing rather than a fault — the reading `, its own` was there to
+explain, left to stand on its own.
+
+It cannot overflow, and the reason is worth keeping: the mark on an own
+quarter is **the same string that creature already draws on its other
+three**, so the widest bracket does not move — 172px at `larger` against a
+208px column, before and after. The distinct line-shapes in a year fall from
+12 to 8, the own and non-own variants collapsing into one.
 
 The phrase did once cause a real failure, and it is recorded because of how
 it was missed: `, its own` plus a mark **overflowed the pinned bracket** —
