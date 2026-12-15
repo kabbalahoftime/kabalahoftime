@@ -26377,20 +26377,28 @@ content: ''; float: right; width: 30px; height: 1em;
       // meditation reads, and the day's face is the creature — the posture
       // qualifies it rather than being it.
       const _gevMark = c => c && c.mark ? ` · ${_gevHeb(c.mark)}` : '';
+      // ", ITS OWN" IS GONE, by the author's word: "'Its own' is not
+      // necessary." It stood on quarter 1 to explain why the Face line and
+      // the Season line name one creature — the structure, on 88 days a
+      // year — and it had already been shortened once from ", the season's
+      // own", which wrapped the line in two. He asked what it meant when he
+      // met it on his own card, which is the whole case against it: an
+      // explanation a reader has to have explained is not doing its work.
+      //
+      // NO MARK ON A QUARTER THAT IS THE SEASON'S OWN, still. The reason is
+      // now only the repetition: that line already names the same creature
+      // as the Season line beneath it, so with a mark the two brackets would
+      // be identical, which is what ", its own" was there to prevent in the
+      // first place. Without the mark they differ, and the Season line is
+      // where the season's posture belongs anyway.
+      //
+      // The overflow that ", its own" plus a mark caused — 216px at `large`,
+      // 245 at `larger`, on 23 and 86 days of 380 — cannot arise now that
+      // the phrase is gone. It is recorded because the measurement that
+      // missed it left ", its own" out of the candidate strings.
       if (f) lines.push(`Face <strong>${pl.quarter}</strong> ` +
         `<span style="white-space:nowrap">(` +
         `<span id="gevurah-day-face">${f.en} &mdash; ${_gevHeb(f.he)}</span>` +
-        // ", its own" and not ", the season's own": the longer form wrapped
-        // the line in two at 390px, which costs more than the repeat it is
-        // there to explain.
-        (f.own ? `<span style="color:var(--ink-mid)">, its own</span>` : '') +
-        // NO MARK ON A QUARTER THAT IS THE SEASON'S OWN. That line already
-        // names the same creature as the Season line beneath it, so the mark
-        // would be the same word twice in adjacent rows — and ", its own"
-        // plus a mark overflowed the pinned bracket outright: 216px at
-        // `large` and 245 at `larger` against a 208px column, on 23 and 86
-        // days of 380. An overflow is a sideways scroll, which is a failure.
-        // Measured without ", its own" first, which is how it was missed.
         (f.own ? '' : _gevMark(f)) + `)</span>`);
       lines.push(`Season <strong>${pl.season}</strong> ` +
         `<span style="white-space:nowrap">(` +

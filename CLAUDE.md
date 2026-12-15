@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v412**; the next is v413.
+nobody. Currently **v413**; the next is v414.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1408,10 +1408,16 @@ twenty-two is not its position in the alef-bet. Checked: 461 days, all 22
 letters, **none mismatched**.
 
 **Quarter 1 is the season's own face**, so those two lines name one creature
-twice — on 88 days a year. True, but two identical lines read as a fault, so
-the day that is its own says `Face 1 (Eagle — נֶשֶׁר, its own)`. Not *", the
-season's own"*: that wrapped the line in two, which costs more than the
-repeat it explains. `f.own` is the flag `seasonFaceOf` already sets.
+twice — on 88 days a year. That is the structure, not a fault.
+
+**It carried `, its own` to say so, and the phrase is gone** — the author's
+word: *"'Its own' is not necessary."* It had already been shortened once from
+*", the season's own"*, which wrapped the line in two; and he asked what it
+meant when he met it on his own card, which is the case against it entire —
+**an explanation that has to be explained is not doing its work.** `f.own` is
+still the flag `seasonFaceOf` sets, and still decides something: see the mark
+below. Removing the phrase took the widest bracket from 195px to **172px**
+against the 208px column, so the card is roomier than before it was added.
 
 #### Yehuda ben Teima's four ride the Chayah, not the season
 
@@ -1459,14 +1465,18 @@ costs the same as a bare adjective (177 / 203 / 230) and far less than the
 full posture (211 / 242 / 274, over at **every** size) or the English
 (253 / 290 / 329).
 
-**NO MARK ON A QUARTER THAT IS THE SEASON'S OWN, and that is a fix not a
-nicety.** Such a line already names the same creature as the Season line
-beneath it, so the mark would be one word twice in adjacent rows — and
-`, its own` plus a mark **overflowed the pinned bracket**: 216px at `large`
-and 245 at `larger`, on 23 and 86 days of 380. An overflow is a sideways
-scroll, which is a failure. It was missed because the first measurement left
-`, its own` out of the candidate strings. **Measure the line a day actually
-draws, not the shape you are proposing.**
+**NO MARK ON A QUARTER THAT IS THE SEASON'S OWN**, and with `, its own` gone
+the reason is now only the repetition: that line already names the same
+creature as the Season line beneath it, so with a mark the two brackets would
+be **identical**, which is what `, its own` existed to prevent. Without it
+they differ, and the season's posture belongs on the Season line anyway. It
+holds on 86 days of 380 — one quarter in four, as it should.
+
+The phrase did once cause a real failure, and it is recorded because of how
+it was missed: `, its own` plus a mark **overflowed the pinned bracket** —
+216px at `large`, 245 at `larger` — and the measurement that signed the
+change off had left `, its own` out of the candidate strings altogether.
+**Measure the line a day actually draws, not the shape you are proposing.**
 
 The bracket is one `white-space:nowrap` unit, as Yesod's is, so it breaks
 before itself rather than inside. **The mark sits OUTSIDE
