@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v410**; the next is v411.
+nobody. Currently **v411**; the next is v412.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -1412,6 +1412,68 @@ twice — on 88 days a year. True, but two identical lines read as a fault, so
 the day that is its own says `Face 1 (Eagle — נֶשֶׁר, its own)`. Not *", the
 season's own"*: that wrapped the line in two, which costs more than the
 repeat it explains. `f.own` is the flag `seasonFaceOf` already sets.
+
+#### Yehuda ben Teima's four ride the Chayah, not the season
+
+`animal` was a field of `GEVURAH_SEASONS` and drawn in one detail row keyed
+to the season — so on a Winter day whose quarter wears the Lion the card
+named the Lion and then said *bold as a leopard*. The posture now lives on
+`CHAYOT_FACES`, where the creature is, and **follows the face through the
+quarters**. The author's ask, and his answer on scope: *"it belongs to both
+the Chayah (season) and its face"*, so both lines carry their own.
+
+```
+Face 2 (Ox — שׁוֹר · כַּצְּבִי)       the quarter's
+Season 2 (Man — אָדָם · עַז)        the season's
+```
+
+**Which word the mark is differs by creature, and the author found the
+reason: *"I like the adjective, but the only issue is the Ox doesn't run."***
+An ox does not run — the gazelle does. So where Avot's animal IS the Chayah
+the mark is the **quality**, and where it is a different animal the mark
+names **that animal**:
+
+| | Chayah | posture | mark |
+| --- | --- | --- | --- |
+| Fall | Eagle נֶשֶׁר | קַל כַּנֶּשֶׁר | קַל |
+| Winter | Man אָדָם | עַז כַּנָּמֵר | עַז |
+| Spring | Ox שׁוֹר | רָץ כַּצְּבִי | **כַּצְּבִי** |
+| Summer | Lion אַרְיֵה | גִּבּוֹר כָּאֲרִי | גִּבּוֹר |
+
+Each line then says only what the comparison adds, and none attaches a
+quality to a creature that has not got it. **Every mark is a word taken out
+of its own `posture`** — nothing is composed, and the four postures are the
+ones the advanced ⓘ already quotes.
+
+Measured at 390px against the 208px column, widest of the four: the mark
+costs the same as a bare adjective (177 / 203 / 230) and far less than the
+full posture (211 / 242 / 274, over at **every** size) or the English
+(253 / 290 / 329).
+
+**NO MARK ON A QUARTER THAT IS THE SEASON'S OWN, and that is a fix not a
+nicety.** Such a line already names the same creature as the Season line
+beneath it, so the mark would be one word twice in adjacent rows — and
+`, its own` plus a mark **overflowed the pinned bracket**: 216px at `large`
+and 245 at `larger`, on 23 and 86 days of 380. An overflow is a sideways
+scroll, which is a failure. It was missed because the first measurement left
+`, its own` out of the candidate strings. **Measure the line a day actually
+draws, not the shape you are proposing.**
+
+The bracket is one `white-space:nowrap` unit, as Yesod's is, so it breaks
+before itself rather than inside. **The mark sits OUTSIDE
+`#gevurah-day-face`**: that span is what the meditation reads, and the day's
+face is the creature — the posture qualifies it rather than being it.
+
+The detail draws **both** postures in full, labelled *this face* and *this
+season*, and one row where the quarter is the season's own. It reads
+`CHAYOT_FACES` at render time rather than off the season object, so there is
+one source; reading it where the table is declared would be a
+temporal-dead-zone throw, as `_cycleSoul` was.
+
+Checked 380 days at all three text sizes: **0 overflow, every Face and
+Season line carrying its mark**, all four face/season pairings seen
+(Eagle/Eagle, Ox/Man, Lion/Man, Man/Man), and the break-day and microcosm
+branches following without a second path.
 
 **A break-day keeps the plain day and the Chaya**, the Day first:
 `Day 69` over `Season 4 (Lion — אַרְיֵה)`. It has neither letter nor face —

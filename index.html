@@ -22979,22 +22979,22 @@ content: ''; float: right; width: 30px; height: 1em;
   // to the year.
   const GEVURAH_SEASONS = [
     { name:'Fall',   hebrew:'תִּשְׁרֵי–כִּסְלֵו', cup:'Red receding to white',
-      chayah:'Eagle — נֶשֶׁר', animal:'Light as an eagle (kal kanesher)', angel:'Uriel',
+      chayah:'Eagle — נֶשֶׁר', angel:'Uriel',
       element:'Air — רוּחַ', part:'The eye &mdash; the left atrium, which takes back what the lung returns', letter:'Yud — י · the first',
       levi:'Gershon — the coverings and curtains: the soft boundary, Din easing into Chesed',
       note:'Renewal in return — "your youth renews like the eagle"' },
     { name:'Winter', hebrew:'טֵבֵת–אֲדָר', cup:'All white',
-      chayah:'Man — אָדָם · bearing the fish, the hidden ones', animal:'Bold as a leopard (az kanamer)', angel:'Michael',
+      chayah:'Man — אָדָם · bearing the fish, the hidden ones', angel:'Michael',
       element:'Water — מַיִם', part:'The face &mdash; the right atrium, which takes the body&rsquo;s return and where the beat begins', letter:'Heh — ה · the first',
       levi:'Kohanim — wrapping the vessels, blessing the people: unadulterated Chesed',
       note:'Azut d\'kedushah — the boldness to stand through the dark of the year' },
     { name:'Spring', hebrew:'נִיסָן–סִיוָן', cup:'White with red rising',
-      chayah:'Ox — שׁוֹר', animal:'Swift as a gazelle (ratz katzvi)', angel:'Refael',
+      chayah:'Ox — שׁוֹר', angel:'Refael',
       element:'Earth — עָפָר', part:'The legs &mdash; the right ventricle, the short run out to the lung and back', letter:'Vav — ו',
       levi:'Kehat — the vessels borne on the shoulder, no wagon: Chesed under Din\'s discipline',
       note:'Chipazon — the haste of redemption' },
     { name:'Summer', hebrew:'תַּמּוּז–אֱלוּל', cup:'All red',
-      chayah:'Lion — אַרְיֵה', animal:'Mighty as a lion (gibor ka\'ari)', angel:'Gavriel',
+      chayah:'Lion — אַרְיֵה', angel:'Gavriel',
       element:'Fire — אֵשׁ', part:'The heart &mdash; the left ventricle, whose stroke reaches every limb', letter:'Heh — ה · the second',
       levi:'Merari — the boards and sockets, the bare standing frame: Gevurah itself',
       note:'The Lion in the mazal of the lion — Gevurah and its rebuilding' }
@@ -23032,11 +23032,34 @@ content: ''; float: right; width: 30px; height: 1em;
   // Man, Ox. Sixteen quarters in a year, and every quarter of the four carries
   // each face exactly once: a season rehearses the year, and the year rehearses
   // the season.
+  // YEHUDA BEN TEIMA'S FOUR RIDE THE CHAYAH, NOT THE SEASON. The posture was
+  // a field of GEVURAH_SEASONS and drawn in one detail row keyed to the
+  // season, so on a Winter day whose quarter wears the Lion the card named
+  // the Lion and then said "bold as a leopard". It belongs here, where the
+  // creature is, so it follows the face through the quarters — the author's
+  // ask: "the four animal comparisons of Yehuda ben Teima next to each
+  // Chariot entry," and "it belongs to both the Chayah (season) and its
+  // face", so both lines carry their own.
+  //
+  // `mark` is the ONE WORD the face can afford, and which word it is differs
+  // by creature — the author found the reason: "I like the adjective, but
+  // the only issue is the Ox doesn't run." An ox does not run; the gazelle
+  // does. So where Avot's animal IS the Chayah the mark is the quality, and
+  // where it is a different animal the mark names that animal instead. Each
+  // line then says only what the comparison adds, and none of them attaches
+  // a quality to a creature that has not got it.
+  //
+  // Every mark is a word taken out of `posture` — nothing here is composed,
+  // and the four postures are the ones the card's advanced ⓘ already quotes.
   const CHAYOT_FACES = [
-    { en: 'Eagle', he: 'נֶשֶׁר' },
-    { en: 'Man',   he: 'אָדָם' },
-    { en: 'Ox',    he: 'שׁוֹר' },
-    { en: 'Lion',  he: 'אַרְיֵה' },
+    { en: 'Eagle', he: 'נֶשֶׁר',  posture: 'קַל כַּנֶּשֶׁר',     mark: 'קַל',
+      enPosture: 'Light as an eagle (kal kanesher)' },
+    { en: 'Man',   he: 'אָדָם',  posture: 'עַז כַּנָּמֵר',      mark: 'עַז',
+      enPosture: 'Bold as a leopard (az kanamer)' },
+    { en: 'Ox',    he: 'שׁוֹר',  posture: 'רָץ כַּצְּבִי',      mark: 'כַּצְּבִי',
+      enPosture: 'Swift as a gazelle (ratz katzvi)' },
+    { en: 'Lion',  he: 'אַרְיֵה', posture: 'גִּבּוֹר כָּאֲרִי', mark: 'גִּבּוֹר',
+      enPosture: 'Mighty as a lion (gibor ka\'ari)' },
   ];
   // Season 1-4, quarter 1-4 → the face that quarter wears. Quarter 1 is always
   // the season's own, which is why it is marked: "the Eagle's own face" rather
@@ -26332,16 +26355,40 @@ content: ''; float: right; width: 30px; height: 1em;
       // fault, but two identical lines read as a fault, and the wording this
       // replaced said it outright ("the Eagle's own Face"). So the day that
       // is its own says so. f.own is the flag seasonFaceOf already sets.
+      // EACH LINE CARRIES ITS OWN MARK OF YEHUDA BEN TEIMA — the quarter's
+      // on the Face line, the season's on the Season line. They differ on
+      // the three quarters that are not the season's own, which is the whole
+      // point of moving the posture onto the Chayah.
+      //
+      // The bracket is one white-space:nowrap unit, as Yesod's is. The mark
+      // takes the widest line to 203px at `large` against a 208px column and
+      // 230 at `larger`, so it must break before the bracket rather than
+      // inside it: "Face 4" over "(Lion — אַרְיֵה · גִּבּוֹר)".
+      //
+      // THE MARK SITS OUTSIDE #gevurah-day-face. That span is what the
+      // meditation reads, and the day's face is the creature — the posture
+      // qualifies it rather than being it.
+      const _gevMark = c => c && c.mark ? ` · ${_gevHeb(c.mark)}` : '';
       if (f) lines.push(`Face <strong>${pl.quarter}</strong> ` +
-        `(<span id="gevurah-day-face">${f.en} &mdash; ${_gevHeb(f.he)}</span>` +
+        `<span style="white-space:nowrap">(` +
+        `<span id="gevurah-day-face">${f.en} &mdash; ${_gevHeb(f.he)}</span>` +
         // ", its own" and not ", the season's own": the longer form wrapped
         // the line in two at 390px, which costs more than the repeat it is
         // there to explain.
         (f.own ? `<span style="color:var(--ink-mid)">, its own</span>` : '') +
-        `)`);
+        // NO MARK ON A QUARTER THAT IS THE SEASON'S OWN. That line already
+        // names the same creature as the Season line beneath it, so the mark
+        // would be the same word twice in adjacent rows — and ", its own"
+        // plus a mark overflowed the pinned bracket outright: 216px at
+        // `large` and 245 at `larger` against a 208px column, on 23 and 86
+        // days of 380. An overflow is a sideways scroll, which is a failure.
+        // Measured without ", its own" first, which is how it was missed.
+        (f.own ? '' : _gevMark(f)) + `)</span>`);
       lines.push(`Season <strong>${pl.season}</strong> ` +
-        (f ? `(${chayah.en} &mdash; ${_gevHeb(chayah.he)})`
-           : `(<span id="gevurah-day-face">${chayah.en} &mdash; ${_gevHeb(chayah.he)}</span>)`));
+        `<span style="white-space:nowrap">(` +
+        (f ? `${chayah.en} &mdash; ${_gevHeb(chayah.he)}`
+           : `<span id="gevurah-day-face">${chayah.en} &mdash; ${_gevHeb(chayah.he)}</span>`) +
+        _gevMark(chayah) + `)</span>`);
       // LETTER, FACE, SEASON — small to large, as every other card reads
       // (Binah's Day, Week, Cycle; Chesed's Name, Mishmar, Word, Cycle;
       // Netzach's Day, Level, Cycle). This was reversed for a while, which
@@ -26606,7 +26653,30 @@ content: ''; float: right; width: 30px; height: 1em;
        ${_placeLine ? `<div class="detail-row"><span class="detail-label">This day:</span><span class="detail-value">${_placeLine}</span></div>` : ''}
        <div class="detail-row"><span class="detail-label">Letter of the Name:</span><span class="detail-value">${(gevMic || seasonInfo).letter} — the four seasons spell יהוה once through the year</span></div>
        <div class="detail-row"><span class="detail-label">Chayot HaKodesh:</span><span class="detail-value">${(gevMic || seasonInfo).chayah}</span></div>
-       <div class="detail-row"><span class="detail-label">Yehuda ben Teima:</span><span class="detail-value">${(gevMic || seasonInfo).animal}</span></div>
+       ${(() => {
+         // BOTH POSTURES, IN FULL. The row read one field of the season and
+         // so said the season's posture on every day of the ninety-one, even
+         // in a quarter wearing another creature. The face's comes first,
+         // because it is the day's; the season's holds beneath it. On a
+         // quarter that IS the season's own the two are one, and one row is
+         // drawn rather than the same sentence twice. A break-day has no
+         // face, so it keeps the season's alone.
+         //
+         // Read from CHAYOT_FACES at render time rather than off the season
+         // object: `animal` is gone from GEVURAH_SEASONS, so there is one
+         // source and the two cannot drift. Reading it where the table is
+         // declared would be a temporal-dead-zone throw, as _cycleSoul was.
+         const _pl = gevMic || seasonInfo;
+         const _sn = CHAYOT_FACES[(((_pl.season || 1) - 1) % 4)] || CHAYOT_FACES[0];
+         const _fc = _pl.breakAt ? null : seasonFaceOf(_pl.season, _pl.quarter);
+         const row = (lbl, c) => `<div class="detail-row"><span class="detail-label">${lbl}</span>` +
+           `<span class="detail-value">${c.enPosture} &mdash; ` +
+           `<bdi lang="he" style="font-family:'Frank Ruhl Libre',serif;letter-spacing:0;font-size:1.05em">` +
+           `${c.posture}</bdi></span></div>`;
+         return (_fc && _fc.en !== _sn.en)
+           ? row('Yehuda ben Teima &middot; this face:', _fc) + row('&middot; this season:', _sn)
+           : row('Yehuda ben Teima:', _sn);
+       })()}
        <div class="detail-row"><span class="detail-label">Part of the heart:</span><span class="detail-value">${(gevMic || seasonInfo).part}</span></div>
        <div class="detail-row"><span class="detail-label">Angel:</span><span class="detail-value">${(gevMic || seasonInfo).angel}</span></div>
        <div class="detail-row"><span class="detail-label">Element:</span><span class="detail-value">${(gevMic || seasonInfo).element}</span></div>
