@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v415**; the next is v416.
+nobody. Currently **v416**; the next is v417.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -657,9 +657,23 @@ lose it**: the overlap is 36 minutes and a step is 28.4, so a whole step is
 always swallowed, whichever way it goes.
 
 It goes to the Mochin, at the author's word: *"show the Mochin and not the
-ones they overlap with."* **The cost is that Chesed of Chesed is never
-"now"** — its whole arc, 1:43 to 2:11, lies inside the band. It is still
-drawn on the ring, and weeks 2 to 49 are untouched.
+ones they overlap with."* So **Chesed of Chesed is never "now"** — its whole
+arc, 1:43 to 2:11, lies inside the band.
+
+**That is the year, not the price of the fix**, and this file recorded it as
+a cost for a day. The author's word again: *"Chesed shebeChesed is hidden,
+just like in the 52-week year itself."* The comment over `weekHours` had
+already said the same thing from the other side — *"weeks 50–52 hold the rest
+and spill past the seam — the year as lived, where nothing runs alongside
+Chochmah or Binah and only Keter/Da'at overlaps the year that follows."* The
+band's tail past the seam is h 0 to 0.603 and week 1's arc is 0 to 0.473, so
+**what the Mochin stand over is the first week of the year that follows.**
+The dial hides it because the year does. Week 1 is still drawn on the ring,
+and weeks 2 to 49 are untouched.
+
+Said in the dial's ⓘ at both depths that mention the band — `main` in a
+sentence, `advanced` in two. The `beginner` depth does not name the Mochin at
+all and was left alone.
 
 ```
 week 49   00:26–00:54
