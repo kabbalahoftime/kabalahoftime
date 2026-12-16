@@ -33050,10 +33050,29 @@ content: ''; float: right; width: 30px; height: 1em;
      week of the seven is still what "now" names: the band hovers above the
      year rather than replacing it, and only in this gap is there no week
      underneath to name. */
+  /* THE BAND STRADDLES CHATZOT, so it cannot be found from h alone. It opens
+     at SEVEN_END — 23.183 dial hours, 12:54 AM — and closes three steps
+     later at 24.603, which is 0.603 PAST Chatzot: 2:19 AM, the hour
+     NIGHT_FLOOR_H already calls "the band's close". nowH() wraps at 24, so
+     that tail was unreachable. Week 52 needed h >= 24.13 and never got it:
+     KETER / DA'AT WAS NEVER ONCE NAMED, Binah stopped eight minutes short at
+     Chatzot, and the stretch from 1:43 to 2:19 read as weeks 1 and 2.
+
+     The fifty-two run 24.6 hours against a clock of 24, so 1:43 to 2:19 is
+     double-booked and one of the fifty-two must lose it. It goes to the
+     Mochin, at the author's word: "show the Mochin and not the ones they
+     overlap with." The cost is named rather than hidden — CHESED OF CHESED IS
+     NEVER "NOW". Its whole arc, 1:43 to 2:11, lies inside the band; it is
+     still drawn on the ring, and weeks 2 to 49 are untouched.
+
+     Only this reading changes. The step is the same for all fifty-two, the
+     arcs are laid out by weekHours exactly as before, and NIGHT_FLOOR_H and
+     the night plan are not touched. */
   function weekAtH(h){
-    var i=Math.floor(h/STEP)+1;
-    if(i<=49)return Math.max(1,i);
-    return 50+Math.min(2,Math.floor((h-SEVEN_END)/STEP));
+    var off=h-SEVEN_END;                 // hours into the band …
+    if(off<0)off+=24;                    // … measured around the seam
+    if(off<3*STEP)return 50+Math.floor(off/STEP);
+    return Math.min(49,Math.max(1,Math.floor(h/STEP)+1));
   }
   function curWeek(){
     return weekAtH(timeMap().nowH());

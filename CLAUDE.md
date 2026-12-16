@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v414**; the next is v415.
+nobody. Currently **v415**; the next is v416.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -636,6 +636,50 @@ than left to be noticed.
 A **"Dial" line at the head of Today's Ladder** was built three times and
 rejected three times. The four lines under it are already in the journey's
 order; what the block does not do is name where to begin. Leave it so.
+
+#### The band straddles Chatzot, and Keter / Da'at was never once named
+
+`weekAtH` found the Mochin only at `h >= SEVEN_END`. The band opens there —
+23.183 dial hours, 12:54 AM — but it **closes three steps later at 24.603**,
+which is 0.603 PAST Chatzot: 2:19 AM, the hour `NIGHT_FLOOR_H` already calls
+*"the band's close"*. `nowH()` wraps at 24, so that tail was unreachable:
+
+- **week 52, Keter / Da'at, was returned on no minute of any day**
+- Binah stopped eight minutes short, at Chatzot instead of 1:51
+- 1:43 to 2:19 read as weeks 1 and 2
+
+**The fifty-two do not fit in a day, and that is deliberate.** `STEP` is
+`SEVEN_END/49` = 28.388 min, so 52 steps are **24.6 hours**. The comment over
+`MOCHIN_STEP_MIN` names the surplus — *"the forward overlap comes to 8.92
+days against a lived mean of 9.05"* — and keeps one step for all fifty-two on
+purpose. So 1:43 to 2:19 is double-booked and **one of the fifty-two must
+lose it**: the overlap is 36 minutes and a step is 28.4, so a whole step is
+always swallowed, whichever way it goes.
+
+It goes to the Mochin, at the author's word: *"show the Mochin and not the
+ones they overlap with."* **The cost is that Chesed of Chesed is never
+"now"** — its whole arc, 1:43 to 2:11, lies inside the band. It is still
+drawn on the ring, and weeks 2 to 49 are untouched.
+
+```
+week 49   00:26–00:54
+week 50   00:54–01:23   Chochmah
+week 51   01:23–01:51   Binah
+week 52   01:51–02:20   Keter / Da'at
+week  1   never — inside the band
+week  2   02:20–02:40
+```
+
+**Only this one reading changed.** The step is untouched, `weekHours` lays
+the arcs out exactly as before, and `NIGHT_FLOOR_H` and the night plan are
+not touched — narrowing the band to fit all fifty-two was the other candidate
+and it would have moved the night's floor from 2:19 to 1:43 and lengthened
+the mishmar by 36 minutes. That is a change to the night plan, not to a
+caption, and it was declined.
+
+Checked all **1440 minutes** of a day: every week from 2 to 52 is reached,
+week 1 is the only one that is not, and the three Mochin take a full step
+each.
 
 ### Today's Ladder is one line
 
