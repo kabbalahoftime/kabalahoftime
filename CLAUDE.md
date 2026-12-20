@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v416**; the next is v417.
+nobody. Currently **v417**; the next is v418.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -403,6 +403,42 @@ Menorah, `[data-shelf]` or text opening with ✡ → Stars. `_paneTakeFace` move
 `.malchut-ksa-row` / `.malchut-section` off the face into a pane, filing by
 `_paneKind([row])` — not by a fixed destination. `_paneTrim` hides a pane
 button whose body is empty.
+
+### A pane reads in the page's own order
+
+`buildCardPanes` files **sources**: each opened wrapper, then the detail
+itself for whatever is left. That list was built wrappers-first, so a reading
+inside a wrapper was filed above everything standing before it on the page.
+
+Malchut's detail is one wrapper at the foot — `#malchut-detail`, which holds
+both a מיעוט and the Rebbe — so its **מיעוט ט״ו, Rav Shlomo Katz, was filed
+above י״ג and י״ד** and the pane read 15, 13, 14. The author saw it: *"these
+last three Miutim are out of order, Rav Shlomo Katz should be last."*
+
+**It came right by itself on the next render, which is why it was never
+caught.** Once the column has been emptied, `det` is no longer a source — the
+*"emptied once, never a source again"* rule — so only the wrapper re-files,
+and re-filing appends at the end. Sampled every 150ms from first paint:
+
+```
++150ms   15, 13, 14
++300ms   13, 14, 15      and stable from there
+```
+
+150ms on a desktop, and for as long as the second render is away on a phone.
+**A fault that heals itself is still shipping**, and nothing in `check.mjs`
+could see this one: every check reads a settled page.
+
+`sources` is sorted by where each source's first node stands, `det`'s being
+its first child that is neither a wrapper nor a rule, since those are what it
+will file. The pane then reads the same at every moment. Checked: one state
+over nine seconds instead of two, all nine cards' panes unchanged, and the
+order holding across forced re-renders.
+
+The numbers themselves are not the test — the **page's order** is. Read down
+the stack the מיעוטים ascend (Chochmah 4 … Malchut 13, 14, 15) and the מעלות
+descend (Chochmah י״ב … Malchut ג׳, ב׳, א׳), because the climb starts at the
+foot. So Malchut's Ma'alot pane reading 3, 2, 1 is right and was left alone.
 
 ### Tzedakah
 

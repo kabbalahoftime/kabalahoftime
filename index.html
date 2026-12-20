@@ -30217,6 +30217,27 @@ content: ''; float: right; width: 30px; height: 1em;
       if ([...det.children].some(el =>
             el.tagName !== 'HR' && wrappers.indexOf(el) === -1)) sources.push(det);
 
+      // A SOURCE IS FILED WHERE IT STANDS. The wrappers went in first and the
+      // rest of the column after, whatever the page's own order — so Malchut's
+      // מיעוט ט״ו, written inside the wrapper at the foot of the detail, was
+      // filed above י״ג and י״ד and the pane read 15, 13, 14. It came right on
+      // the next render, because by then the column had been emptied and only
+      // the wrapper re-files, appending at the end; measured, the wrong order
+      // stood for 150ms on a desktop and for as long as the second render is
+      // away on a phone. The author saw it: "these last three Miutim are out of
+      // order, Rav Shlomo Katz should be last."
+      //
+      // Ordered by where each source's first node sits, the pane reads the same
+      // at every moment. det's own first node is its first child that is not a
+      // wrapper and not a rule, since those are what it will file.
+      const firstOf = src => src !== det ? src
+        : [...det.children].find(el => el.tagName !== 'HR' && wrappers.indexOf(el) === -1);
+      sources.sort((a, b) => {
+        const x = firstOf(a), y = firstOf(b);
+        if (!x || !y || x === y) return 0;
+        return (x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+      });
+
       sources.forEach(src => {
       // Nothing in it to file: leave what was filed from it standing. Two
       // renders in one tick would otherwise empty a pane — the first files
