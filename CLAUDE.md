@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v417**; the next is v418.
+nobody. Currently **v418**; the next is v419.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -394,6 +394,96 @@ one friend; the rename is his, not an inference drawn here. Moose appeared
 nowhere else in either book. Still 31 pages.
 
 LibreOffice is broken in this environment; read `.docx` XML directly.
+
+## The daily summaries
+
+Several cards carry a text that turns every day, and a summary behind a
+**today's summary ↗︎** button — the card keeps its length and the reading
+stays what the card shows. Three sets are finished and two are being written:
+
+| where | the daily text | entries |
+| --- | --- | --- |
+| Keter | Keter Shem Tov + Ohr HaChaim (`OHR_KITOV_DAILY`) | **432 / 432** |
+| the companion | the seven KoT books (`companion-days.json`) | **364 / 364** |
+| Malchut, Wed | Likutei Moharan, the night's lesson (`LM_DAILY_CYCLE`) | **364 / 364** |
+| Malchut, Fri | the Zohar folio (`zohar-summaries.json`) | 22 / 358 |
+| Gevurah | Tanach, two chapters a day (`summaries/tanach.json`) | 12 / 364 |
+
+Those last two counts rot. The Tanach checker prints the live one — *"N of
+364 days written"* — so ask it rather than trusting the row.
+
+Three others carry no summaries and have no file yet: Chochmah's Torah Ohr /
+Likutei Torah, Binah's Likutei Tefilot, Tiferet's Seder Birkas HaNehenin and
+Yesod's Ben Ish Chai. **Netzach's `LESSONS` is not one of these and must not
+become one** — its own comment says so: that shelf answers *what to do
+tomorrow morning*, and a summary of the text is a different thing.
+
+A set this long is **written, never generated**, like the Branches leaves and
+the Tzedakah table.
+
+### The Tanach cycle
+
+All of Nevi'im and Ketuvim in a year: 742 chapters over 364 days, two a day,
+with **day 250 taking Psalms 119–134 together** — Psalm 119 and the fifteen
+Songs of Ascents, which is why that day is one reading of sixteen chapters
+and the other 363 are 726. The year seals on Divrei HaYamim II 35–36.
+
+```sh
+# 1. the cycle, asked of the app rather than re-derived (needs a server)
+node tools/dump_tanach_days.mjs http://127.0.0.1:8731/index.html docs/tanach-days.json
+# 2. the text itself, cached outside the repo, then the check index inside it
+python3 -I tools/tanach_source.py cache
+python3 -I tools/tanach_source.py show 12 13 14      # read before writing
+python3 -I tools/tanach_source.py tokens
+# 3. every summary against its own chapters
+python3 -I tools/check_tanach_summaries.py \
+    summaries/tanach.json docs/tanach-days.json docs/tanach-tokens.json
+```
+
+**Read the chapters and write from them, not from memory.** These are famous
+stories, and a familiar one invites the detail that is not in front of you —
+the wrong king, a figure from the parallel account in Kings. That is the
+"Isaiah 60:22" shape the companion's checker is named for, and it is likelier
+here than anywhere else in this repo.
+
+**The repo keeps the token index, not the text.** `docs/tanach-tokens.json`
+holds every proper noun and number each day's chapters carry and nothing
+else: it is what the checker compares against, it is a tenth of the size of
+Sefaria's English, and the text is CC-BY-NC and not ours to commit. The cache
+the writing is read from lives in the scratchpad. A checker that needs the
+internet fails on a train.
+
+Sefaria is fetched with **`return_format=text_only`**. The default serves
+each footnote's prose inline — *"the districtadistrict Meaning of Heb.
+uncertain. of Dor"* — which is unreadable, and which would put *Emendation*,
+*Cf.* and *Deut.* into the index as words the chapter contains, licensing a
+summary to use them.
+
+**Entries are keyed by the day and carry the `ref` they were written from.**
+The key is a date and the summary is of a text, so if `TANACH_FLAT` ever
+moves, every key stays valid and every summary after the edit is quietly
+about the wrong chapters — nothing throws and the card reads plausibly. The
+`ref` is the guard: the checker compares it against the app's own reading for
+that day and fails on a mismatch.
+
+**The disclaimer rides in the file, and nothing renders without it.** These
+are written by A.I. from the text, `summaries/tanach.json` carries that
+sentence in a `disclaimer` field, and the render draws a summary only when
+both the entry and the note are there. Do not move the note into the page.
+
+The file is **fetched, not inlined** — ~826 bytes an entry is ~294 KB for the
+cycle, and this page is served cache-first. The service worker's same-origin
+JSON rule holds what was fetched, so a day already opened still has its
+summary offline, and a reader who never opens one pays nothing.
+
+**The lookup folds.** It reads `tanachInfo.dN`, not the raw day: the cycle is
+364 and a leap year is 392, so the last 28 days come round to the cycle's own
+first 28. The card always folded; the lookup did not, and would have gone
+blank for those four weeks as soon as they had summaries to show.
+
+Days 1 and 359–364 are **not reachable on the default toggle** — that is the
+year seam `check.mjs` already measures as *"357 by default, 16 of the tail
+behind the toggle"*, not a fault here.
 
 ## Panes and cards
 

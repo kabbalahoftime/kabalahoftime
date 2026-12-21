@@ -6462,26 +6462,40 @@ content: ''; float: right; width: 30px; height: 1em;
   // seals on Divrei HaYamim II 35–36 ("…veya'al") every year.
   const TANACH_MAALOT_IDX = TANACH_FLAT.findIndex(c => c[0] === 'Psalms' && c[1] === 119); // 498
   const TANACH_MAALOT_DAY = TANACH_MAALOT_IDX / 2 + 1;                                     // day 250
-  /* A preview of the daily Tanach summaries, and only a preview: five days of
-     three hundred and sixty-four, carried inline so the card can be judged in
-     place before anything is built to load the rest. The entries' real home is
-     summaries/tanach.json, which holds these same five and the disclaimer; at
-     826 bytes an entry the finished cycle is ~294 KB and all thirty ~7.9 MB,
-     so the finished thing cannot live in this file and will be fetched per
-     cycle for the day. When that exists, this constant goes.
+  /* The daily Tanach summaries, fetched rather than carried here — the thing
+     summaries/tanach.json's own README said had to be decided before the
+     writing went further. At 826 bytes an entry the finished cycle is ~294 KB
+     and all thirty cycles ~7.9 MB, so it cannot live in a file this page is
+     served cache-first. In its own file it costs nothing until a reader opens
+     a summary, and adding one does not mean shipping the app again. The
+     service worker's same-origin JSON rule holds what was fetched, so a day
+     already opened still has its summary on a train.
 
-     Keyed by the day of the KoT year, the same number the Tanach cycle itself
-     is keyed to. A day with no entry shows nothing at all rather than an
-     empty heading. */
-  const TANACH_SUMMARY_PREVIEW = {
-    1: "God charges Joshua after Moses' death: cross the Jordan, every place your foot treads is given. Be strong and resolute \u2014 said three times \u2014 and let this Book of the Teaching not depart from your lips, but recite it day and night. The Reubenites, Gadites and half-Manasseh are held to Moses' condition: families stay, fighting men cross armed at the head. Then two spies to Jericho and the house of Rahab, who hides them under flax on the roof and tells them what the nations have heard \u2014 the Sea of Reeds dried, Sihon and Og doomed, every heart melted. She asks for loyalty and is given it, sealed by a crimson cord in the window.",
-    2: "The crossing. The Ark goes first, two thousand cubits ahead, and the people sanctify themselves. As the priests' feet touch the water the Jordan stands in a single heap as far off as Adam, beside Zarethan, and the nation crosses on dry ground while the priests stand still in the riverbed. Twelve men carry twelve stones from where the priests stood to Gilgal; twelve more are set up in the river itself. They come up on the tenth of the first month. The stones are for the children's question \u2014 what do these stones mean? \u2014 and the answer is that the Jordan was cut off as the Sea of Reeds was, so that all the peoples of the earth should know.",
-    3: "Circumcision at Gibeath-haaraloth: the generation born in the wilderness had not been circumcised, and God says, today I have rolled away the disgrace of Egypt \u2014 Gilgal, from the rolling. They keep Pesach on the fourteenth, eat of the land's own produce the next day, and the manna ceases. Joshua meets the captain of God's host with drawn sword: remove your sandals, the place is holy. Then Jericho \u2014 six days around the city, seven priests with seven ram's horns, seven circuits on the seventh day, the long blast, the shout, and the wall falls. All of it is proscribed; only Rahab's household is spared, and Joshua lays an oath on whoever would rebuild the city.",
-    4: "Achan takes from what was proscribed and Israel is routed at Ai \u2014 thirty-six fall and the people's heart turns to water. Joshua lies on his face until evening; God answers, Arise! Israel has sinned. The lot narrows tribe to clan to house to man, and Achan confesses: a fine Shinar mantle, two hundred shekels of silver, a wedge of gold, buried in his tent. The Valley of Achor. Then Ai is taken by ambush \u2014 Joshua feigns flight, holds out his javelin until the city stands empty and burning, twelve thousand fall, the king impaled until sunset. And at Mount Ebal an altar of unhewn stone, the Teaching copied onto the stones, and the blessing and the curse read to the whole congregation, women, children and strangers included.",
-    5: "The Gibeonites come in worn-out sandals with dry and crumbling bread, claiming a distant country. Israel takes them at their word because of the provisions and does not inquire of God \u2014 and when the deceit is found three days later the oath still binds: they live, as hewers of wood and drawers of water. Then five Amorite kings besiege Gibeon for coming to terms, and Joshua marches all night from Gilgal. God throws them into panic; more die of the hailstones than by the sword. Joshua speaks in the sight of Israel \u2014 Sun, stand still at Gibeon; moon, in the Valley of Aijalon \u2014 and the sun halted in midheaven a whole day, as it is written in the Book of Jashar. The five kings are found hiding in the cave at Makkedah, and the southern campaign follows.",
-  };
-  const TANACH_SUMMARY_NOTE =
-    "Summaries are written by A.I. from the text itself. They are a way in, not a substitute for the chapter.";
+     Keyed by the day of the KoT year, the same number the cycle is keyed to,
+     and each entry carries the `ref` of the chapters it was written from.
+     That ref is the guard: the key is a date and the summary is of a text, so
+     if TANACH_FLAT ever moves, tools/check_tanach_summaries.py fails rather
+     than letting a summary sit quietly under the wrong chapters.
+
+     The disclaimer comes out of the file too, and nothing renders without
+     it — these are written by A.I. from the text, and a reader meets that
+     fact or does not meet the summary. A day with no entry shows nothing at
+     all rather than an empty heading. */
+  let TANACH_SUMMARIES = {};
+  let TANACH_SUMMARY_NOTE = '';
+  fetch('summaries/tanach.json')
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if (!j || typeof j !== 'object' || !j.entries || !j.disclaimer) return;
+      TANACH_SUMMARIES = j.entries;
+      TANACH_SUMMARY_NOTE = j.disclaimer;
+      // Drawn before this landed, so the Tanach row and its trigger were
+      // settled without it. Draw again — render() is idempotent and is
+      // called this way by the Zohar fetch already.
+      if (typeof render === 'function') render();
+    })
+    .catch(() => {});
+
 
   function getTanachInfo(d) {
     d = Math.max(1, d); // cycle begins at the epoch; dates before it have no defined cycle/day
@@ -6490,7 +6504,7 @@ content: ''; float: right; width: 30px; height: 1em;
     const day  = dN - (week - 1) * 7;
     if (dN === TANACH_MAALOT_DAY) {
       return {
-        week, day, isMaalotDay: true,
+        week, day, dN, isMaalotDay: true,
         text: `<strong>Psalms</strong> 119–134`,
         sub: `Ketuvim — Sacred Writings · שיר המעלות — the 15 Songs of Ascents in one day`,
         tag1: 'Psalms', tag2: `Week ${week} · Day ${day}`,
@@ -6505,7 +6519,7 @@ content: ''; float: right; width: 30px; height: 1em;
     const sameBook = ch1[0] === ch2[0];
     const tanachSection = getTanachSection(ch1[0]);
     return {
-      week, day,
+      week, day, dN,
       text: sameBook
         ? `<strong>${ch1[0]}</strong> ${ch1[1]} & ${ch2[1]}`
         : `<strong>${ch1[0]}</strong> ${ch1[1]} &amp; <strong>${ch2[0]}</strong> ${ch2[1]}`,
@@ -26566,7 +26580,17 @@ content: ''; float: right; width: 30px; height: 1em;
     // The summary is not on the face. It sits behind "today's summary" the way
     // the All Year Round one does, so the card stays the length it was and the
     // reading is what the card shows.
-    const _tanSum = TANACH_SUMMARY_PREVIEW[dEff - d_year1 + 1];
+    // tanachInfo.dN, not the raw day: the cycle is 364 and a leap year is 392,
+    // so the last 28 days of one come round to the cycle's own first 28. The
+    // card has always folded; this lookup did not, and would have gone blank
+    // for those four weeks the moment they had summaries to show.
+    //
+    // No note, no summary. The disclaimer rides in the file with the entries,
+    // so a reader cannot be shown A.I. writing about Tanach without being told
+    // that is what it is.
+    const _tanEntry = TANACH_SUMMARIES[tanachInfo.dN];
+    const _tanSum = (_tanEntry && TANACH_SUMMARY_NOTE)
+      ? (typeof _tanEntry === 'string' ? _tanEntry : _tanEntry.summary) : '';
     _tanachDetailMain = _tanSum
       ? `<strong style="color:var(--gold)">${tanachInfo.text.replace(/<[^>]*>/g, '')}</strong>` +
         `<span class="dsum">${_tanSum}</span>`

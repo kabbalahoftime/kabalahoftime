@@ -1,30 +1,58 @@
 {
-  "cycle": "tanach",
-  "title": "מעלה ט׳ · Tanach — two chapters a day",
-  "days": 364,
-  "source": "Sefaria export, JPS/merged English, read chapter by chapter",
-  "disclaimer": "Summaries are written by A.I. from the text itself. They are a way in, not a substitute for the chapter.",
-  "generated": "2026-09-17",
-  "entries": {
-    "1": {
-      "ref": "Joshua 1 & 2",
-      "summary": "God charges Joshua after Moses' death: cross the Jordan, every place your foot treads is given. Be strong and resolute — said three times — and let this Book of the Teaching not depart from your lips, but recite it day and night. The Reubenites, Gadites and half-Manasseh are held to Moses' condition: families stay, fighting men cross armed at the head. Then two spies to Jericho and the house of Rahab, who hides them under flax on the roof and tells them what the nations have heard — the Sea of Reeds dried, Sihon and Og doomed, every heart melted. She asks for loyalty and is given it, sealed by a crimson cord in the window."
-    },
-    "2": {
-      "ref": "Joshua 3 & 4",
-      "summary": "The crossing. The Ark goes first, two thousand cubits ahead, and the people sanctify themselves. As the priests' feet touch the water the Jordan stands in a single heap as far off as Adam, beside Zarethan, and the nation crosses on dry ground while the priests stand still in the riverbed. Twelve men carry twelve stones from where the priests stood to Gilgal; twelve more are set up in the river itself. They come up on the tenth of the first month. The stones are for the children's question — what do these stones mean? — and the answer is that the Jordan was cut off as the Sea of Reeds was, so that all the peoples of the earth should know."
-    },
-    "3": {
-      "ref": "Joshua 5 & 6",
-      "summary": "Circumcision at Gibeath-haaraloth: the generation born in the wilderness had not been circumcised, and God says, today I have rolled away the disgrace of Egypt — Gilgal, from the rolling. They keep Pesach on the fourteenth, eat of the land's own produce the next day, and the manna ceases. Joshua meets the captain of God's host with drawn sword: remove your sandals, the place is holy. Then Jericho — six days around the city, seven priests with seven ram's horns, seven circuits on the seventh day, the long blast, the shout, and the wall falls. All of it is proscribed; only Rahab's household is spared, and Joshua lays an oath on whoever would rebuild the city."
-    },
-    "4": {
-      "ref": "Joshua 7 & 8",
-      "summary": "Achan takes from what was proscribed and Israel is routed at Ai — thirty-six fall and the people's heart turns to water. Joshua lies on his face until evening; God answers, Arise! Israel has sinned. The lot narrows tribe to clan to house to man, and Achan confesses: a fine Shinar mantle, two hundred shekels of silver, a wedge of gold, buried in his tent. The Valley of Achor. Then Ai is taken by ambush — Joshua feigns flight, holds out his javelin until the city stands empty and burning, twelve thousand fall, the king impaled until sunset. And at Mount Ebal an altar of unhewn stone, the Teaching copied onto the stones, and the blessing and the curse read to the whole congregation, women, children and strangers included."
-    },
-    "5": {
-      "ref": "Joshua 9 & 10",
-      "summary": "The Gibeonites come in worn-out sandals with dry and crumbling bread, claiming a distant country. Israel takes them at their word because of the provisions and does not inquire of God — and when the deceit is found three days later the oath still binds: they live, as hewers of wood and drawers of water. Then five Amorite kings besiege Gibeon for coming to terms, and Joshua marches all night from Gilgal. God throws them into panic; more die of the hailstones than by the sword. Joshua speaks in the sight of Israel — Sun, stand still at Gibeon; moon, in the Valley of Aijalon — and the sun halted in midheaven a whole day, as it is written in the Book of Jashar. The five kings are found hiding in the cave at Makkedah, and the southern campaign follows."
-    }
+ "cycle": "tanach",
+ "title": "מעלה ט׳ · Tanach — two chapters a day",
+ "days": 364,
+ "source": "Sefaria export, JPS/merged English, read chapter by chapter",
+ "disclaimer": "Summaries are written by A.I. from the text itself. They are a way in, not a substitute for the chapter.",
+ "generated": "2026-09-17",
+ "entries": {
+  "1": {
+   "ref": "Joshua 1 & 2",
+   "summary": "God charges Joshua after Moses' death: cross the Jordan, every place your foot treads is given. Be strong and resolute — said three times — and let this Book of the Teaching not depart from your lips, but recite it day and night. The Reubenites, Gadites and half-Manasseh are held to Moses' condition: families stay, fighting men cross armed at the head. Then two spies to Jericho and the house of Rahab, who hides them under flax on the roof and tells them what the nations have heard — the Sea of Reeds dried, Sihon and Og doomed, every heart melted. She asks for loyalty and is given it, sealed by a crimson cord in the window."
+  },
+  "2": {
+   "ref": "Joshua 3 & 4",
+   "summary": "The crossing. The Ark goes first, two thousand cubits ahead, and the people sanctify themselves. As the priests' feet touch the water the Jordan stands in a single heap as far off as Adam, beside Zarethan, and the nation crosses on dry ground while the priests stand still in the riverbed. Twelve men carry twelve stones from where the priests stood to Gilgal; twelve more are set up in the river itself. They come up on the tenth of the first month. The stones are for the children's question — what do these stones mean? — and the answer is that the Jordan was cut off as the Sea of Reeds was, so that all the peoples of the earth should know."
+  },
+  "3": {
+   "ref": "Joshua 5 & 6",
+   "summary": "Circumcision at Gibeath-haaraloth: the generation born in the wilderness had not been circumcised, and God says, today I have rolled away the disgrace of Egypt — Gilgal, from the rolling. They keep Pesach on the fourteenth, eat of the land's own produce the next day, and the manna ceases. Joshua meets the captain of God's host with drawn sword: remove your sandals, the place is holy. Then Jericho — six days around the city, seven priests with seven ram's horns, seven circuits on the seventh day, the long blast, the shout, and the wall falls. All of it is proscribed; only Rahab's household is spared, and Joshua lays an oath on whoever would rebuild the city."
+  },
+  "4": {
+   "ref": "Joshua 7 & 8",
+   "summary": "Achan takes from what was proscribed and Israel is routed at Ai — thirty-six fall and the people's heart turns to water. Joshua lies on his face until evening; God answers, Arise! Israel has sinned. The lot narrows tribe to clan to house to man, and Achan confesses: a fine Shinar mantle, two hundred shekels of silver, a wedge of gold, buried in his tent. The Valley of Achor. Then Ai is taken by ambush — Joshua feigns flight, holds out his javelin until the city stands empty and burning, twelve thousand fall, the king impaled until sunset. And at Mount Ebal an altar of unhewn stone, the Teaching copied onto the stones, and the blessing and the curse read to the whole congregation, women, children and strangers included."
+  },
+  "5": {
+   "ref": "Joshua 9 & 10",
+   "summary": "The Gibeonites come in worn-out sandals with dry and crumbling bread, claiming a distant country. Israel takes them at their word because of the provisions and does not inquire of God — and when the deceit is found three days later the oath still binds: they live, as hewers of wood and drawers of water. Then five Amorite kings besiege Gibeon for coming to terms, and Joshua marches all night from Gilgal. God throws them into panic; more die of the hailstones than by the sword. Joshua speaks in the sight of Israel — Sun, stand still at Gibeon; moon, in the Valley of Aijalon — and the sun halted in midheaven a whole day, as it is written in the Book of Jashar. The five kings are found hiding in the cave at Makkedah, and the southern campaign follows."
+  },
+  "6": {
+   "ref": "Joshua 11 & 12",
+   "summary": "King Jabin of Hazor calls the northern kings to the Waters of Merom — an army like the sand on the seashore, with horses and chariots. God tells Joshua not to fear them: hamstring the horses, burn the chariots. He falls on them suddenly, pursues as far as Great Sidon, then turns back and takes Hazor, formerly the head of all those kingdoms, and burns it — the one town on its mound he burns. He clears the Anakites from Hebron, Debir and Anab; some are left in Gaza, Gath and Ashdod. Then the ledger of kings: Sihon and Og east of the Jordan, whom Moses defeated, and west of it the kings Joshua defeated, counted off one by one from Jericho and Ai to Tirzah — thirty-one in all. And the land had rest from war."
+  },
+  "7": {
+   "ref": "Joshua 13 & 14",
+   "summary": "Joshua is old and much of the land is still untaken — the districts of the Philistines, the Geshurites, the Sidonian country up to Lebo-hamath — and God tells him to apportion it anyway: I Myself will dispossess them. Then the eastern shares Moses had already assigned: the Reubenites from Aroer on the Wadi Arnon up to Medeba, Gad from Jazer and Gilead to the Sea of Chinnereth, half of Manasseh all of Bashan with the sixty towns of Havvoth-jair. Balaam son of Beor the augur is named among the slain. Levi is given no portion — the fire offerings are their portion. West of the Jordan Eleazar and Joshua apportion by lot, and Caleb son of Jephunneh comes forward at Gilgal: forty when Moses sent him to spy, eighty-five now and as strong, asking for the hill country where the Anakites and their fortified cities are. He is given Hebron."
+  },
+  "8": {
+   "ref": "Joshua 15 & 16",
+   "summary": "Judah's lot, traced boundary by boundary from the tongue of the Dead Sea to the Wadi of Egypt, then counted out town by town — the Negeb, the Lowland, the hill country, and six in the wilderness with En-gedi among them. Two things happen inside the list. Caleb takes Kiriath-arba, which is Hebron, and drives out Sheshai, Ahiman and Talmai; he offers his daughter Achsah to whoever captures Kiriath-sepher, his kinsman Othniel the Kenizzite does it, and she gets down from her donkey to ask her father for springs, having been given Negeb land — he gives her Upper and Lower Gulloth. And Judah cannot dispossess the Jebusites in Jerusalem, so the two dwell there together to this day. Then the Josephites' lot: Ephraim's boundary from Jericho up to Bethel and on to the Sea — and the Canaanites of Gezer stay as well, at forced labour."
+  },
+  "9": {
+   "ref": "Joshua 17 & 18",
+   "summary": "Manasseh's lot. Machir the first-born takes Gilead and Bashan, and the other clans are named — among them Zelophehad son of Hepher, who had no sons but five daughters: Mahlah, Noah, Hoglah, Milcah and Tirzah. They come before Eleazar and Joshua and are granted a portion among their father's kinsmen, as God had commanded Moses. Manasseh cannot dispossess the Canaanites of Beth-shean, Taanach and Megiddo, only put them to tribute. The Josephites complain that one allotment is too little for so many, and Joshua tells them to go up and clear the forest country — iron chariots or not. Then the whole community assembles at Shiloh and sets up the Tent of Meeting, with seven tribes still unprovided. Three men from each go out to survey the land and write it down in seven parts, and Joshua casts lots before God. Benjamin's comes out first: fourteen towns between Judah and Joseph, Jericho and Jebus — that is, Jerusalem — among them."
+  },
+  "10": {
+   "ref": "Joshua 19 & 20",
+   "summary": "The six remaining lots. Simeon's falls inside Judah's, whose share was larger than it needed; then Zebulun from Sarid, Issachar with Jezreel and Tabor, Asher as far as the fortified city of Tyre, Naphtali from Heleph to the Jordan — and Dan, whose territory slipped from its grasp, so the Danites went up against Leshem, took it, and renamed it Dan after their ancestor. Last, Israel gives Joshua himself the town he asked for, Timnath-serah in the hill country of Ephraim, and he fortifies it and settles there. Then the cities of refuge, commanded through Moses: Kedesh in Galilee, Shechem, and Kiriath-arba — that is, Hebron — and across the Jordan, Bezer, Ramoth in Gilead and Golan in Bashan. One who kills without intent stands at the city gate, pleads the case before the elders, and stays there until the death of the high priest."
+  },
+  "11": {
+   "ref": "Joshua 21 & 22",
+   "summary": "The Levites come to Eleazar and Joshua at Shiloh: God commanded through Moses that we be given towns to live in. So forty-eight towns with their pastures are taken out of the other tribes' own portions — thirteen to Aaron's descendants from Judah, Simeon and Benjamin, ten to the rest of the Kohathites, thirteen to the Gershonites, twelve to the Merarites — and the cities of refuge are among them. Not one of all the promises failed. Then Joshua sends the Reubenites, the Gadites and half of Manasseh home across the Jordan with their spoil, and at the Jordan they build a great conspicuous altar. Israel assembles at Shiloh to make war on them, but sends Phinehas son of Eleazar and ten chieftains first. The answer: it is not for burnt offerings but a witness, so that your children may never say to our children, you have no share in God. They name the altar Witness."
+  },
+  "12": {
+   "ref": "Joshua 23 & 24",
+   "summary": "Joshua, old and near the end, summons Israel twice. First the charge: hold fast, observe all that is written in the Book of the Teaching of Moses without turning right or left, do not intermarry with the nations left among you or so much as utter the names of their gods. One of you puts a thousand to flight — but break the covenant and those nations become a snare, a scourge in your sides and thorns in your eyes. Then at Shechem he tells the story back to them in God's own voice: Terah beyond the Euphrates, Abraham brought across, Isaac, Jacob and Esau, Egypt and the Sea, Balak who sent for Balaam and Balaam who had to bless, Jericho, and a land they did not labour for. Choose this day whom you will serve; I and my household will serve God. The people answer, and he sets a great stone under the oak as a witness, because it heard the words. Joshua dies at a hundred and ten; Joseph's bones are buried at Shechem, and Eleazar on the hill of Phinehas."
   }
+ }
 }
