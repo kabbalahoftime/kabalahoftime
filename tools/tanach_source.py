@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,14 +35,28 @@ TOKENS = os.path.join(ROOT, 'docs', 'tanach-tokens.json')
 CACHE = os.environ.get('TANACH_CACHE') or os.path.join(
     os.environ.get('TMPDIR', '/tmp'), 'tanach-text.json')
 
+# The Koren Jerusalem Bible, at the author's word: "I'm not a big fan of the
+# JPS translation." Metsudah was what he reached for, and Sefaria carries it
+# in two editions that between them cover only 81 of the 364 days -- Judges,
+# Shmuel, Kings and the five Megillot -- and not Joshua. Of the four English
+# versions that cover the whole cycle, three are JPS and the fourth is this
+# one. It is also the one that writes Moshe and Yehoshua, which is the app's
+# own voice; JPS writes Moses and Joshua, and the Gender-Sensitive edition
+# that was fetched first writes the Name as GOD and the ETERNAL.
+#
 # text_only, because the default serves each footnote's prose inline in the
 # verse -- "the district of Dor" arrives as "the districtadistrict Meaning of
 # Heb. uncertain. of Dor". That is unreadable for whoever is writing the
 # summary, and worse for the token index: "Emendation", "Cf.", "Deut." are
 # capitalised words the chapter does not contain, and indexing them would
 # licence a summary to use them.
-API = ('https://www.sefaria.org/api/v3/texts/%s'
-       '?version=english&return_format=text_only')
+VERSION = 'The Koren Jerusalem Bible'
+
+
+def api(ref):
+    return ('https://www.sefaria.org/api/v3/texts/' + ref
+            + '?version=english|' + urllib.parse.quote(VERSION)
+            + '&return_format=text_only')
 
 # Sefaria's own spelling of each book the app names. The app writes Shmuel I
 # and Divrei HaYamim I; Sefaria wants I Samuel and I Chronicles.
@@ -101,11 +116,18 @@ def save_cache(c):
 
 def fetch(book, chapter):
     name = SEFARIA.get(book, book).replace(' ', '_')
-    url = API % ('%s.%d' % (name, chapter))
+    url = api('%s.%d' % (name, chapter))
     with urllib.request.urlopen(url, timeout=60) as r:
         j = json.loads(r.read().decode('utf-8'))
-    vs = j['versions'][0]['text']
-    return [strip(v) for v in vs]
+    vers = j.get('versions') or []
+    got = (vers[0].get('versionTitle') if vers else '(nothing)')
+    # Sefaria answers with SOMETHING when a version name does not match, and
+    # what it answers with is JPS. Indexing that silently is the whole shape
+    # this repo keeps being bitten by, so the version is asserted rather than
+    # assumed.
+    if got != VERSION:
+        raise RuntimeError('asked for %r, Sefaria served %r' % (VERSION, got))
+    return [strip(v) for v in vers[0]['text']]
 
 
 def cache_all(days, only=None):
@@ -169,7 +191,11 @@ def show(days, wanted):
 # check with that noise rate is a check nobody runs. The whole vocabulary of
 # Nach is only 11,241 distinct words, so the index holds them once and each
 # day keeps positions into that list.
-WORD = re.compile(r"[A-Za-z\u2019'-]+")
+# \u1fbd and \u1fbe/\u1ffe are how Koren writes an alef or an ayin inside a
+# name -- Yisra\u1fbdel, Giv\u1ffeon, \u1ffeAkhan. They are letters of the name here,
+# so they must not split the word in two.
+WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|['\u2019\u1fbd\u1ffe-])*",
+                  re.UNICODE)
 NUM = re.compile(r'\b\d+\b')
 
 

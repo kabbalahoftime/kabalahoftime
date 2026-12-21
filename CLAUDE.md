@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v418**; the next is v419.
+nobody. Currently **v419**; the next is v420.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -446,18 +446,56 @@ the wrong king, a figure from the parallel account in Kings. That is the
 "Isaiah 60:22" shape the companion's checker is named for, and it is likelier
 here than anywhere else in this repo.
 
-**The repo keeps the token index, not the text.** `docs/tanach-tokens.json`
-holds every proper noun and number each day's chapters carry and nothing
-else: it is what the checker compares against, it is a tenth of the size of
-Sefaria's English, and the text is CC-BY-NC and not ours to commit. The cache
-the writing is read from lives in the scratchpad. A checker that needs the
-internet fails on a train.
+**The translation is the Koren Jerusalem Bible**, at the author's word:
+*"I'm not a big fan of the JPS translation."* Metsudah was what he reached
+for, and Sefaria carries it in two editions covering between them **81 of
+the 364 days** — Judges, Shmuel, Kings and the five Megillot — and not
+Joshua. Of the four English versions that cover the whole cycle, three are
+JPS and the fourth is Koren, so Koren was his choice from the two that were
+really on offer.
+
+It is also the one that writes **Moshe and Yehoshua**, which is the app's own
+voice everywhere else. The first twelve summaries were written from JPS and
+were **rewritten from Koren** rather than having their names swapped — the
+rule is to write from the text in front of you, and the text changed.
+
+`fetch` **asserts the version it was served**. Sefaria answers with something
+when a version name does not match, and what it answers with is JPS; indexing
+that silently is the shape this file keeps recording.
+
+**Koren's diacritics are folded on both sides.** It writes Yeriĥo, Ḥevron,
+Yisra᾽el and Giv῾on — het as an h with a mark, and an alef or ayin inside a
+name as a Greek koronis or dasia. The index and the checker strip those marks
+and every apostrophe before comparing, so a summary may write Yeriho, Hevron,
+Yisrael and Giv'on and still be checked. Two of those marks are **letters of
+the name**, so both regexes must keep them inside a word: without that,
+`Giv῾on` indexes as `giv` and `on` and the name can never match.
+
+**The repo keeps the word index, not the text.** `docs/tanach-tokens.json`
+holds every word and number each day's chapters carry — a shared vocabulary
+of all of Nach with positions into it per day. The text itself is CC-BY-NC
+and not ours to commit, and the cache the writing is read from lives in the
+scratchpad. A checker that needs the internet fails on a train.
 
 Sefaria is fetched with **`return_format=text_only`**. The default serves
 each footnote's prose inline — *"the districtadistrict Meaning of Heb.
 uncertain. of Dor"* — which is unreadable, and which would put *Emendation*,
 *Cf.* and *Deut.* into the index as words the chapter contains, licensing a
 summary to use them.
+
+**What the checker scores, and the two holes it had.** Only capitalised words
+and figures: a summary is paraphrase, so its verbs are the writer's own.
+Scoring every word fired 128 times on eight good summaries; scoring only
+capitals fired twelve, on *Twelve*, *Circumcision*, *Sun*, *West* — ordinary
+English at the head of a sentence. What works is capitals, matched
+case-insensitively against the day's whole vocabulary, with sentence-openers
+skipped.
+
+A sentence-opener is **a full stop and nothing else**. A colon was in that
+list, and a planted *"five daughters: Miriam"* went straight through — a
+colon is what introduces a list of names, which is where names live. An em
+dash was in it too. Found by planting four faults and watching only three
+fire; **plant them again after any change here.**
 
 **Entries are keyed by the day and carry the `ref` they were written from.**
 The key is a date and the summary is of a text, so if `TANACH_FLAT` ever

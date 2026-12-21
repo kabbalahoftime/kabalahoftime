@@ -36,6 +36,7 @@ those are what this exists to catch.
 import json
 import re
 import sys
+import unicodedata
 
 # Ordinary English and the app's own vocabulary. Never a name, a place or a
 # number.
@@ -76,11 +77,20 @@ ALIAS = {
 # verse writes in lower case. That is a real hole -- an invented name opening
 # a sentence passes -- and it is the price of a check anyone will run. Names
 # mostly fall mid-sentence, where this still catches them.
-CAPWORD = re.compile(r"(?<![A-Za-z])[A-Z][A-Za-z\u2019'-]*")
+# Any word; the capital is tested in Python, because a character class
+# cannot say "an uppercase letter with any diacritic" and Koren's names
+# carry several -- Ḥevron opens with one.
+CAPWORD = re.compile(r"(?<![^\W\d_])[^\W\d_](?:[^\W\d_]|['\u2019\u1fbd\u1ffe-])*",
+                     re.UNICODE)
 # Not \b\d+\b: that misses the 17 in "the 17th year", which is exactly
 # the shape a figure borrowed from somewhere else arrives in.
 NUM = re.compile(r'\d+')
-SENTENCE_END = tuple('.!?:;\u2014\u2013-')
+# A full stop, and nothing else. A colon was in this list and a planted
+# name went straight through it -- "five daughters: Miriam, No'a..." --
+# because a colon is what introduces a list of names, which is where
+# names live. So is an em dash. Only a sentence that has actually ended
+# licenses a capital.
+SENTENCE_END = tuple('.!?')
 
 MIN_CHARS, MAX_CHARS = 350, 1100
 
@@ -95,13 +105,30 @@ def norm_ref(t):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+def norm(word):
+    """One spelling of a name, whatever marks it is wearing.
+
+    Koren writes Yeriĥo, Ḥevron and Yisra᾽el -- Hebrew het as an h with a
+    mark, and an ayin or alef inside a name as a Greek koronis. A summary
+    that writes Yeriho or Yisrael is using the same name, so both sides are
+    folded to bare letters before they are compared. Nothing here can hide a
+    different name: it only removes marks.
+    """
+    w = word.lower()
+    for mark in ('\u2019', "'", '\u1fbd', '\u1ffe', '\u1fbe', '\u02bc', '\u02bf'):
+        w = w.replace(mark, '')
+    w = unicodedata.normalize('NFD', w)
+    w = ''.join(c for c in w if not unicodedata.combining(c))
+    return unicodedata.normalize('NFC', w)
+
+
 def forms(word):
     """The shapes one word of a summary might wear against the chapter's own.
 
     A possessive, a plural, and the gentilic a place name takes -- Gibeon
     gives Gibeonites, and the chapter may carry only the place.
     """
-    w = word.lower().replace('\u2019', "'")
+    w = norm(word)
     out = {w}
     for suffix in ("'s", "'"):
         if w.endswith(suffix):
@@ -173,12 +200,14 @@ def main():
             notices.append('%s: %d characters, over the %d band'
                            % (where, n, MAX_CHARS))
 
-        have = set(vocab[i] for i in (per_day.get(key) or []))
+        have = set(norm(vocab[i]) for i in (per_day.get(key) or []))
         if not have:
             fails.append('%s: no words indexed for this day, so the summary '
                          'is being checked against nothing' % where)
             continue
         for m in CAPWORD.finditer(summary):
+            if not m.group(0)[:1].isupper():
+                continue                      # not a name
             before = summary[:m.start()].rstrip()
             if not before or before.endswith(SENTENCE_END):
                 continue                      # the head of a sentence

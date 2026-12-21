@@ -30,12 +30,22 @@ day 250 taking Psalms 119-134 together, the fifteen Songs of Ascent. Checked:
 742 references, 742 distinct, none repeated, none missed, and no reference
 outside its book's real chapter count.
 
-The summaries were written from the text itself — the Sefaria export's merged
-English, read chapter by chapter — not from memory. The `disclaimer` field is
+The summaries are written from the text itself, read chapter by chapter, not
+from memory. The translation is **the Koren Jerusalem Bible** on Sefaria, at
+the author's word that he is not a fan of JPS: Metsudah covers only 81 of the
+364 days there, and of the four English versions that cover the whole cycle
+three are JPS. Koren is also the one that writes Moshe and Yehoshua, which is
+the app's own voice. The first twelve were written from JPS and rewritten
+from Koren when the source changed. The `disclaimer` field is
 carried in the file so whatever renders it cannot render it without.
 
 Sizes, measured rather than guessed: these average 685 characters, 826 bytes
 an entry with the JSON around them. The whole Tanach cycle would be ~294 KB;
-all thirty cycles at ten thousand entries, ~7.9 MB. index.html is 1.8 MB
-today, so this cannot live inside it — it wants loading per cycle, for the
-day, which is a decision to take before the writing goes much further.
+all thirty cycles at ten thousand entries, ~7.9 MB. index.html is 2.9 MB
+today, so this cannot live inside it.
+
+**That decision is taken.** The file is fetched rather than inlined, the
+inline preview in index.html is gone, and the `disclaimer` field is carried
+here because the app will not render a summary without it. See *The Tanach
+cycle* in CLAUDE.md for the whole chain, and run
+`tools/check_tanach_summaries.py` for the live count.
