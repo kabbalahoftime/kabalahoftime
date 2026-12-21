@@ -3642,6 +3642,21 @@ hr.wr-hr{border:none;border-top:1px solid var(--border);margin:14px 0;}
   margin:12px 0 4px; font-size:calc(13px * var(--ts, 1)); line-height:1.7;
   color:var(--ink-mid); font-style:italic;
 }
+/* The students' sites. The section itself wears .branches, so everything
+   above the panel is already styled; these three rules are only the list
+   inside it.
+   13px of padding, not 11 and not 12, because the rule is 44px of tappable
+   height and a list of links on a phone is the easiest place to miss it:
+   the text alone is 19.6px, so 11 gives 41.6 and 12 gives 43.59 — both of
+   which read as 42 and 44 when rounded and are under the rule all the same.
+   13 gives 45.59. Measure the height, do not round it. */
+.students-list { margin:12px 0 2px; padding-left:1.1em; }
+.students-list li { color:var(--ink-dim); font-size:calc(13px * var(--ts, 1)); }
+.students-list a {
+  display:inline-block; padding:13px 0; line-height:1.4;
+  color:var(--gold); font-size:calc(14px * var(--ts, 1));
+}
+
 /* The pair that says which fruit is showing. Centred, and the page's own
    pill, so it reads as one of this app's switches and not a new invention. */
 .branches-switch { text-align:center; margin:10px 0 2px; }
@@ -6228,6 +6243,63 @@ content: ''; float: right; width: 30px; height: 1em;
         </div>
       </div>
       <div id="branches-list">Loading&hellip;</div>
+    </div>
+  </section>
+
+  <!-- The students' own sites, written by hand and nowhere else.
+       Nothing here is generated and nothing fetches it: eight links given by
+       the author, in the order he gave them. Seven are one assignment done
+       seven times over, and the repetition is left to stand: it is the fact
+       about this list, and it is what a reader needs to know before tapping
+       the third one.
+
+       It had a heading over each project for one draft, and every heading
+       said exactly what every link beneath it said. One of them stood over a
+       single link and named it twice. Where a group heading and its rows
+       carry the same words, the heading is not grouping anything.
+
+       It borrows the Branches chrome — the same section, heading, button and
+       chevron classes — so it needs no look of its own and cannot drift from
+       the fold above it. Shut by default for the same reason Branches is: it
+       is a thing to be read after the day's work, not part of the count.
+
+       Two of the eight do not point at a site's front door. One goes to a
+       sources page and one carries a #background fragment; both are left
+       exactly as they were given, because that is where the author chose to
+       send a reader.
+
+       The rows have no names on them because the names are not known here —
+       the sites could not be opened from this container, so nothing was read
+       off them. Each row wants the student's own name; put it in as the link
+       text the moment it is known, and the repetition goes away by itself. -->
+  <section id="students" class="branches" aria-labelledby="students-open">
+    <h2 class="branches-h"><button type="button" id="students-open" class="branches-open"
+        aria-expanded="false" aria-controls="students-panel" onclick="toggleStudents()">
+      <span class="branches-head">My Students</span>
+      <span class="branches-sub">Sites they built</span>
+      <span class="branches-chev" aria-hidden="true">&#9662;</span>
+    </button></h2>
+    <div id="students-panel" hidden>
+      <p class="branches-lede">Work made by my students, each on a site of their own.</p>
+
+      <ul class="students-list">
+        <li><a href="https://shmuly770.github.io/TheMarch/" target="_blank"
+               rel="noopener">The March</a></li>
+        <li><a href="https://shmuly770.github.io/TwoRoadsToFreedom/" target="_blank"
+               rel="noopener">Two Roads to Freedom</a></li>
+        <li><a href="https://ns5358.github.io/two-roads/" target="_blank"
+               rel="noopener">Two Roads to Freedom</a></li>
+        <li><a href="https://sk5296-cmd.github.io/Two-Roads/sources.html" target="_blank"
+               rel="noopener">Two Roads to Freedom</a></li>
+        <li><a href="https://mb2794-hue.github.io/two-roads/" target="_blank"
+               rel="noopener">Two Roads to Freedom</a></li>
+        <li><a href="https://jj-history.github.io/two-roads/#background" target="_blank"
+               rel="noopener">Two Roads to Freedom</a></li>
+        <li><a href="https://pb2851flvs.github.io/tworoadstofreedom/" target="_blank"
+               rel="noopener">Two Roads to Freedom</a></li>
+        <li><a href="https://zf6524-ux.github.io/two-roads-to-freedom/" target="_blank"
+               rel="noopener">Two Roads to Freedom</a></li>
+      </ul>
     </div>
   </section>
 
@@ -17451,6 +17523,22 @@ content: ''; float: right; width: 30px; height: 1em;
     sec.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) { _branchButtons(); loadLeaves(); loadBranches(); }
+  }
+
+  // The students' fold. The same three moves as toggleBranches without the
+  // two loaders, because the links are in the page already and there is
+  // nothing to fetch. Kept as its own function rather than generalised: one
+  // more fold is not a pattern, and a shared helper would make the next
+  // reader open two functions to learn what one tap does.
+  function toggleStudents(force) {
+    const sec = document.getElementById('students');
+    const btn = document.getElementById('students-open');
+    const panel = document.getElementById('students-panel');
+    if (!sec || !btn || !panel) return;
+    const open = (typeof force === 'boolean') ? force : panel.hasAttribute('hidden');
+    if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+    sec.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   // Which of the two is lit. Set from _branchVol rather than from the tap, so

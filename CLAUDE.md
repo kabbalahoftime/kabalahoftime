@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v420**; the next is v421.
+nobody. Currently **v421**; the next is v422.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -522,6 +522,40 @@ blank for those four weeks as soon as they had summaries to show.
 Days 1 and 359–364 are **not reachable on the default toggle** — that is the
 year seam `check.mjs` already measures as *"357 by default, 16 of the tail
 behind the toggle"*, not a fault here.
+
+## My Students
+
+A shut fold between Branches and the footer, holding links to sites the
+author's students built. **Written by hand in `index.html` and nowhere
+else** — nothing generates it and nothing fetches it, the same rule the
+Branches leaves and the Tzedakah table are kept under.
+
+It wears the **Branches chrome** — `class="branches"` with its own ids — so
+it has no look of its own and cannot drift from the fold above it. The only
+CSS of its own is the list. `toggleStudents` is `toggleBranches` without the
+two loaders, kept separate rather than generalised: there is nothing to
+fetch, and one more fold is not a pattern.
+
+**The links are exactly as given**, including the two that do not point at a
+front door: one goes to a `sources.html` and one carries a `#background`
+fragment. That is where the author chose to send a reader.
+
+**Every row says the same words, and that is the list.** Seven of the eight
+are one assignment done seven times over. A first draft put a heading over
+each project and every heading repeated what every link beneath it said —
+one of them over a single link, naming it twice. Where a heading and its
+rows carry the same words the heading groups nothing, so both went.
+
+**The rows have no names on them**, and they should. The sites could not be
+read from this container — every `*.github.io` host is refused by the
+environment's network policy, so nothing was taken off the pages, not even
+their titles. Put each student's name in as the link text when it is known
+and the repetition goes away by itself.
+
+**13px of padding, measured rather than rounded.** The rule is 44px of
+tappable height; the text alone is 19.6px, so 11px of padding gives 41.6 and
+12px gives 43.59 — and both *round* to 42 and 44, which is how a probe that
+rounds passes a row that fails. 13px gives 45.59.
 
 ## Panes and cards
 
