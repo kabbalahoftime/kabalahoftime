@@ -3653,8 +3653,24 @@ hr.wr-hr{border:none;border-top:1px solid var(--border);margin:14px 0;}
 .students-list { margin:12px 0 2px; padding-left:1.1em; }
 .students-list li { color:var(--ink-dim); font-size:calc(13px * var(--ts, 1)); }
 .students-list a {
-  display:inline-block; padding:13px 0; line-height:1.4;
-  color:var(--gold); font-size:calc(14px * var(--ts, 1));
+  display:block; padding:11px 0; color:var(--gold); text-decoration:none;
+  /* A row with a second line clears 44px on its own; the one whose page
+     gives no second line does not, and came to 42. The floor catches it
+     without inventing a subtitle for a page that has none. The global
+     reset is dead (see the two faults left standing), so this is a
+     content-box height and the padding sits outside it. */
+  min-height:23px;
+}
+.students-list a:hover .s-name, .students-list a:focus-visible .s-name {
+  text-decoration:underline;
+}
+.students-list .s-name {
+  display:block; line-height:1.4; font-size:calc(14px * var(--ts, 1));
+  text-decoration:underline;
+}
+.students-list .s-sub {
+  display:block; margin-top:2px; line-height:1.45; color:var(--ink-mid);
+  font-size:calc(11.5px * var(--ts, 1)); font-style:italic;
 }
 
 /* The pair that says which fruit is showing. Centred, and the page's own
@@ -6248,15 +6264,24 @@ content: ''; float: right; width: 30px; height: 1em;
 
   <!-- The students' own sites, written by hand and nowhere else.
        Nothing here is generated and nothing fetches it: eight links given by
-       the author, in the order he gave them. Seven are one assignment done
-       seven times over, and the repetition is left to stand: it is the fact
-       about this list, and it is what a reader needs to know before tapping
-       the third one.
+       the author, in the order he gave them.
 
-       It had a heading over each project for one draft, and every heading
-       said exactly what every link beneath it said. One of them stood over a
-       single link and named it twice. Where a group heading and its rows
-       carry the same words, the heading is not grouping anything.
+       Two Roads to Freedom is the name of the WHOLE PROJECT, so no row may
+       carry it: the author's word, after a draft in which three rows did.
+       Each row is what that one site is called once the project name is
+       taken off it — The March out of "Two Roads: The March", Echoes of
+       Freedom, Covenant & Liberty, Mission-US Style RPG out of its own
+       title's second half. Under each, a line of that page's own words.
+
+       Two rows are descriptions rather than names, because their pages
+       give none: one is titled only by the project and is the only site
+       with a video series, and one calls itself a school history exhibit.
+       Both say what the site is. Neither is a name a student chose, so
+       both should be replaced the day the author gives better ones.
+
+       One row has no second line and must not be given one: that site
+       builds itself with JavaScript, so the file that arrives holds its
+       title and nothing else.
 
        It borrows the Branches chrome — the same section, heading, button and
        chevron classes — so it needs no look of its own and cannot drift from
@@ -6268,10 +6293,8 @@ content: ''; float: right; width: 30px; height: 1em;
        exactly as they were given, because that is where the author chose to
        send a reader.
 
-       The rows have no names on them because the names are not known here —
-       the sites could not be opened from this container, so nothing was read
-       off them. Each row wants the student's own name; put it in as the link
-       text the moment it is known, and the repetition goes away by itself. -->
+       No student is named, because no page names one. If the names should
+       be here the author has them; they would go beside each title. -->
   <section id="students" class="branches" aria-labelledby="students-open">
     <h2 class="branches-h"><button type="button" id="students-open" class="branches-open"
         aria-expanded="false" aria-controls="students-panel" onclick="toggleStudents()">
@@ -6283,22 +6306,37 @@ content: ''; float: right; width: 30px; height: 1em;
       <p class="branches-lede">Work made by my students, each on a site of their own.</p>
 
       <ul class="students-list">
-        <li><a href="https://shmuly770.github.io/TheMarch/" target="_blank"
-               rel="noopener">The March</a></li>
-        <li><a href="https://shmuly770.github.io/TwoRoadsToFreedom/" target="_blank"
-               rel="noopener">Two Roads to Freedom</a></li>
-        <li><a href="https://ns5358.github.io/two-roads/" target="_blank"
-               rel="noopener">Two Roads to Freedom</a></li>
-        <li><a href="https://sk5296-cmd.github.io/Two-Roads/sources.html" target="_blank"
-               rel="noopener">Two Roads to Freedom</a></li>
-        <li><a href="https://mb2794-hue.github.io/two-roads/" target="_blank"
-               rel="noopener">Two Roads to Freedom</a></li>
-        <li><a href="https://jj-history.github.io/two-roads/#background" target="_blank"
-               rel="noopener">Two Roads to Freedom</a></li>
-        <li><a href="https://pb2851flvs.github.io/tworoadstofreedom/" target="_blank"
-               rel="noopener">Two Roads to Freedom</a></li>
-        <li><a href="https://zf6524-ux.github.io/two-roads-to-freedom/" target="_blank"
-               rel="noopener">Two Roads to Freedom</a></li>
+        <li><a href="https://shmuly770.github.io/TheMarch/" target="_blank" rel="noopener">
+          <span class="s-name">The March</span>
+          <span class="s-sub">A strategy game</span>
+        </a></li>
+        <li><a href="https://shmuly770.github.io/TwoRoadsToFreedom/" target="_blank" rel="noopener">
+          <span class="s-name">The Video Series</span>
+          <span class="s-sub">Seven comparisons, a linked timeline and two games</span>
+        </a></li>
+        <li><a href="https://ns5358.github.io/two-roads/" target="_blank" rel="noopener">
+          <span class="s-name">Echoes of Freedom</span>
+          <span class="s-sub">The Revolutionary War &amp; The Exodus</span>
+        </a></li>
+        <li><a href="https://sk5296-cmd.github.io/Two-Roads/sources.html" target="_blank" rel="noopener">
+          <span class="s-name">Bibliography &amp; Sources</span>
+          <span class="s-sub">1776, Yetzias Mitzrayim and Hei Teves</span>
+        </a></li>
+        <li><a href="https://mb2794-hue.github.io/two-roads/" target="_blank" rel="noopener">
+          <span class="s-name">Covenant &amp; Liberty</span>
+          <span class="s-sub">From Sinai to Independence</span>
+        </a></li>
+        <li><a href="https://jj-history.github.io/two-roads/#background" target="_blank" rel="noopener">
+          <span class="s-name">Mission-US Style RPG</span>
+          <span class="s-sub">Historical comparison and interactive learning</span>
+        </a></li>
+        <li><a href="https://pb2851flvs.github.io/tworoadstofreedom/" target="_blank" rel="noopener">
+          <span class="s-name">1776 and Exodus</span>
+        </a></li>
+        <li><a href="https://zf6524-ux.github.io/two-roads-to-freedom/" target="_blank" rel="noopener">
+          <span class="s-name">A School History Exhibit</span>
+          <span class="s-sub">Where the comparison breaks</span>
+        </a></li>
       </ul>
     </div>
   </section>

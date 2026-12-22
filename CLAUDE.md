@@ -22,7 +22,7 @@ is missing.
 **1. Bump the cache on every change that ships.** `service-worker.js` holds
 `CACHE_NAME = 'kabbalah-of-time-vNNN'`. Returning visitors keep the old copy
 until that string changes, so a correct fix that forgets the bump reaches
-nobody. Currently **v421**; the next is v422.
+nobody. Currently **v422**; the next is v423.
 
 **2. Run `check.mjs` before anything reaches `main`.**
 
@@ -540,22 +540,41 @@ fetch, and one more fold is not a pattern.
 front door: one goes to a `sources.html` and one carries a `#background`
 fragment. That is where the author chose to send a reader.
 
-**Every row says the same words, and that is the list.** Seven of the eight
-are one assignment done seven times over. A first draft put a heading over
-each project and every heading repeated what every link beneath it said —
-one of them over a single link, naming it twice. Where a heading and its
-rows carry the same words the heading groups nothing, so both went.
+**Two Roads to Freedom is the name of the whole project, so no row carries
+it.** The author's word, after a draft in which three rows did: *"The whole
+project is Two Roads to Freedom, so the individual names should be
+something else."* Each row is what that one site is called once the project
+name is taken off it — *The March* out of "Two Roads: The March", *Echoes of
+Freedom*, *Covenant & Liberty*, *Mission-US Style RPG* out of the second
+half of its own title — with a line of that page's own words beneath.
 
-**The rows have no names on them**, and they should. The sites could not be
-read from this container — every `*.github.io` host is refused by the
-environment's network policy, so nothing was taken off the pages, not even
-their titles. Put each student's name in as the link text when it is known
-and the repetition goes away by itself.
+**Read the page before labelling it.** The first version of this fold said
+*Two Roads to Freedom* eight times, because every `*.github.io` host was
+blocked and the URL was all there was to go on. The hosts are on the
+environment's allowlist now, added for this and approved by the author, and
+five of the eight turned out to be called something else entirely.
 
-**13px of padding, measured rather than rounded.** The rule is 44px of
-tappable height; the text alone is 19.6px, so 11px of padding gives 41.6 and
-12px gives 43.59 — and both *round* to 42 and 44, which is how a probe that
-rounds passes a row that fails. 13px gives 45.59.
+**Two rows are descriptions, not names**, because their pages give none —
+one is titled only by the project and is the only site with a video series,
+the other calls itself a school history exhibit. Both say what the site is.
+Replace them the day better names are known.
+
+**No student is named**, because no page names one. The bylines on those
+pages are Henry Knox and John Glover, not their authors.
+
+**One row has no second line** and must not be given one: that site builds
+itself with JavaScript, so the file that arrives holds its title and nothing
+else. It is the reason for `min-height` on the row.
+
+**The 44px rule, measured rather than rounded.** A row with two lines
+clears it on its own. The one-line row does not: with 11px of padding it
+came to 42. So the row carries `min-height:23px` as a floor, which is a
+*content-box* height because this page's global reset is dead — see *Two
+faults left standing*.
+
+While the rows were one line each, the padding had to be 13px: the text
+alone is 19.6px, so 11px gives 41.6 and 12px gives 43.59, and both *round*
+to 42 and 44. **A probe that rounds passes a row that fails.**
 
 ## Panes and cards
 
